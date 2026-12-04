@@ -1,0 +1,283 @@
+{
+  "b1a_mean_by_method": {
+    "Adaptive-PINN": {
+      "Coh_All": 0.3462,
+      "Coh_Upper": 0.3266,
+      "Coh_Extrap": 0.3363,
+      "NMSE_Aligned": 0.8564,
+      "TL_MAE_dB": 6.7307
+    },
+    "MM-CSDM-PINN": {
+      "Coh_All": 0.8961,
+      "Coh_Upper": 0.8809,
+      "Coh_Extrap": 0.9022,
+      "NMSE_Aligned": 0.2123,
+      "TL_MAE_dB": 3.1319
+    },
+    "OceanPINN": {
+      "Coh_All": 0.3629,
+      "Coh_Upper": 0.3173,
+      "Coh_Extrap": 0.33,
+      "NMSE_Aligned": 0.8551,
+      "TL_MAE_dB": 5.9493
+    },
+    "PreT-OceanPINN": {
+      "Coh_All": 0.3417,
+      "Coh_Upper": 0.3296,
+      "Coh_Extrap": 0.3146,
+      "NMSE_Aligned": 0.8479,
+      "TL_MAE_dB": 6.8751
+    },
+    "SA-PINN": {
+      "Coh_All": 0.5292,
+      "Coh_Upper": 0.3108,
+      "Coh_Extrap": 0.3273,
+      "NMSE_Aligned": 0.705,
+      "TL_MAE_dB": 4.8582
+    }
+  },
+  "b1b_mean_by_method": {
+    "MM-CSDM-PINN": {
+      "Coh_All": 0.9327,
+      "Coh_Upper": 0.9165,
+      "Coh_Extrap": 0.9531,
+      "NMSE_Aligned": 0.1604,
+      "TL_MAE_dB": 2.5852
+    },
+    "OceanPINN (MSE)": {
+      "Coh_All": 0.2664,
+      "Coh_Upper": 0.2989,
+      "Coh_Extrap": 0.2648,
+      "NMSE_Aligned": 0.9854,
+      "TL_MAE_dB": 7.6803
+    },
+    "PreT-OceanPINN (MSE)": {
+      "Coh_All": 0.3008,
+      "Coh_Upper": 0.3153,
+      "Coh_Extrap": 0.3357,
+      "NMSE_Aligned": 0.9848,
+      "TL_MAE_dB": 7.8139
+    },
+    "SA-PINN (MSE)": {
+      "Coh_All": 0.414,
+      "Coh_Upper": 0.3257,
+      "Coh_Extrap": 0.2429,
+      "NMSE_Aligned": 0.9904,
+      "TL_MAE_dB": 5.8943
+    },
+    "Single-k0 CSDM-PINN": {
+      "Coh_All": 0.3117,
+      "Coh_Upper": 0.3016,
+      "Coh_Extrap": 0.2382,
+      "NMSE_Aligned": 0.9666,
+      "TL_MAE_dB": 7.4097
+    }
+  },
+  "b2_mean_by_method": {
+    "MM-CSDM-PINN (Robin)": {
+      "Coh_All": 0.8032,
+      "Coh_Upper": 0.8783,
+      "Coh_Extrap": 0.827,
+      "NMSE_Aligned": 0.4367,
+      "TL_MAE_dB": 3.1129
+    },
+    "OceanPINN (MSE)": {
+      "Coh_All": 0.2487,
+      "Coh_Upper": 0.3301,
+      "Coh_Extrap": 0.3417,
+      "NMSE_Aligned": 0.9947,
+      "TL_MAE_dB": 7.3781
+    },
+    "Single-k0 CSDM (Neumann BC)": {
+      "Coh_All": 0.2709,
+      "Coh_Upper": 0.3066,
+      "Coh_Extrap": 0.2597,
+      "NMSE_Aligned": 0.9954,
+      "TL_MAE_dB": 7.4139
+    },
+    "Single-k0 CSDM (Trunc BC)": {
+      "Coh_All": 0.2975,
+      "Coh_Upper": 0.3225,
+      "Coh_Extrap": 0.3014,
+      "NMSE_Aligned": 0.9864,
+      "TL_MAE_dB": 7.4852
+    }
+  },
+  "b3_sir_neg5": {
+    "Mismatched Pekeris MFP": {
+      "Range_RMSE_m": 1425.1,
+      "Depth_RMSE_m": 46.17,
+      "Success_100m_pct": 4.0,
+      "PSR_dB": 8.18
+    },
+    "OceanPINN (B1b Replica)": {
+      "Range_RMSE_m": 992.34,
+      "Depth_RMSE_m": 0.0,
+      "Success_100m_pct": 24.0,
+      "PSR_dB": 1.76
+    },
+    "Single-Source MM-CSDM": {
+      "Range_RMSE_m": 1436.61,
+      "Depth_RMSE_m": 46.99,
+      "Success_100m_pct": 4.0,
+      "PSR_dB": 9.39
+    },
+    "Dual-Source MM-CSDM (Ours)": {
+      "Range_RMSE_m": 38.75,
+      "Depth_RMSE_m": 2.0,
+      "Success_100m_pct": 100.0,
+      "PSR_dB": 6.68
+    }
+  },
+  "b3_sir_neg10": {
+    "Mismatched Pekeris MFP": {
+      "Range_RMSE_m": 1424.61,
+      "Depth_RMSE_m": 46.0,
+      "Success_100m_pct": 4.0,
+      "PSR_dB": 9.35
+    },
+    "OceanPINN (B1b Replica)": {
+      "Range_RMSE_m": 1394.62,
+      "Depth_RMSE_m": 0.0,
+      "Success_100m_pct": 8.0,
+      "PSR_dB": 2.1
+    },
+    "Single-Source MM-CSDM": {
+      "Range_RMSE_m": 1436.52,
+      "Depth_RMSE_m": 46.99,
+      "Success_100m_pct": 4.0,
+      "PSR_dB": 10.94
+    },
+    "Dual-Source MM-CSDM (Ours)": {
+      "Range_RMSE_m": 38.76,
+      "Depth_RMSE_m": 2.0,
+      "Success_100m_pct": 100.0,
+      "PSR_dB": 5.94
+    }
+  },
+  "efficiency": [
+    {
+      "Benchmark": "B1a_Coherent",
+      "Method": "OceanPINN",
+      "Train_Time_s": 24.31,
+      "Total_Params": 76812,
+      "MFP_RMSE_m": 72.64,
+      "MFP_Succ_pct": 90.0
+    },
+    {
+      "Benchmark": "B1a_Coherent",
+      "Method": "Adaptive-PINN",
+      "Train_Time_s": 22.46,
+      "Total_Params": 76812,
+      "MFP_RMSE_m": 483.49,
+      "MFP_Succ_pct": 75.0
+    },
+    {
+      "Benchmark": "B1a_Coherent",
+      "Method": "SA-PINN",
+      "Train_Time_s": 23.04,
+      "Total_Params": 76812,
+      "MFP_RMSE_m": 466.69,
+      "MFP_Succ_pct": 85.0
+    },
+    {
+      "Benchmark": "B1a_Coherent",
+      "Method": "PreT-OceanPINN",
+      "Train_Time_s": 24.83,
+      "Total_Params": 76812,
+      "MFP_RMSE_m": 63.99,
+      "MFP_Succ_pct": 95.0
+    },
+    {
+      "Benchmark": "B1a_Coherent",
+      "Method": "MM-CSDM-PINN",
+      "Train_Time_s": 25.96,
+      "Total_Params": 5555,
+      "MFP_RMSE_m": 0.0,
+      "MFP_Succ_pct": 100.0
+    },
+    {
+      "Benchmark": "B1b_Passive",
+      "Method": "OceanPINN (MSE)",
+      "Train_Time_s": 22.63,
+      "Total_Params": 76812,
+      "MFP_RMSE_m": 1016.42,
+      "MFP_Succ_pct": 25.0
+    },
+    {
+      "Benchmark": "B1b_Passive",
+      "Method": "SA-PINN (MSE)",
+      "Train_Time_s": 22.75,
+      "Total_Params": 76812,
+      "MFP_RMSE_m": 548.0,
+      "MFP_Succ_pct": 80.0
+    },
+    {
+      "Benchmark": "B1b_Passive",
+      "Method": "PreT-OceanPINN (MSE)",
+      "Train_Time_s": 24.75,
+      "Total_Params": 76812,
+      "MFP_RMSE_m": 181.74,
+      "MFP_Succ_pct": 50.0
+    },
+    {
+      "Benchmark": "B1b_Passive",
+      "Method": "Single-k0 CSDM-PINN",
+      "Train_Time_s": 26.56,
+      "Total_Params": 76812,
+      "MFP_RMSE_m": 75.82,
+      "MFP_Succ_pct": 90.0
+    },
+    {
+      "Benchmark": "B1b_Passive",
+      "Method": "MM-CSDM-PINN",
+      "Train_Time_s": 28.3,
+      "Total_Params": 5555,
+      "MFP_RMSE_m": 0.0,
+      "MFP_Succ_pct": 100.0
+    },
+    {
+      "Benchmark": "B2_Sloping",
+      "Method": "OceanPINN (MSE)",
+      "Train_Time_s": 18.98,
+      "Total_Params": 76812,
+      "MFP_RMSE_m": NaN,
+      "MFP_Succ_pct": NaN
+    },
+    {
+      "Benchmark": "B2_Sloping",
+      "Method": "Single-k0 CSDM (Trunc BC)",
+      "Train_Time_s": 26.26,
+      "Total_Params": 76812,
+      "MFP_RMSE_m": NaN,
+      "MFP_Succ_pct": NaN
+    },
+    {
+      "Benchmark": "B2_Sloping",
+      "Method": "Single-k0 CSDM (Neumann BC)",
+      "Train_Time_s": 27.58,
+      "Total_Params": 76812,
+      "MFP_RMSE_m": NaN,
+      "MFP_Succ_pct": NaN
+    },
+    {
+      "Benchmark": "B2_Sloping",
+      "Method": "MM-CSDM-PINN (Robin)",
+      "Train_Time_s": 62.41,
+      "Total_Params": 5555,
+      "MFP_RMSE_m": NaN,
+      "MFP_Succ_pct": NaN
+    },
+    {
+      "Benchmark": "B3_DualSource",
+      "Method": "Dual-Source MM-CSDM (Ours)",
+      "Train_Time_s": 33.1,
+      "Total_Params": 5555,
+      "MFP_RMSE_m": 38.75,
+      "MFP_Succ_pct": 100.0
+    }
+  ],
+  "estimated_source_depth_b1a_m": 56.04,
+  "estimated_source_depth_b1b_m": 55.62,
+  "estimated_source_depth_b2_m": 53.73
+}
