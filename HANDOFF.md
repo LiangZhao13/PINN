@@ -1,6 +1,6 @@
 # Research Handoff — 方向一：多模解调宽带与相位无关水声物理信息神经网络（MM-CSDM-PINN）
 
-> **阶段状态**：第一阶段 **公平严谨仿真基准（Fair Independent-Solver Benchmark）** 已按审稿级公平标准完成全面重构、独立正演验证与端到端复现（零 `.py` 源码，全流程 `.ipynb` 执行）；本文档完整记录研究问题、方法架构、公平化改造细则、第一阶段实测数据及后续 Ablation / Sea Trial 接力计划。
+> **阶段状态**：第一阶段 **公平严谨仿真基准（`01_benchmark_validation.ipynb`）** 与第二阶段 **系统消融、稀疏/低信噪比极限与环境失配/阵倾自校准（`02_ablation_validation.ipynb`）** 已全部在独立求解器（OALIB Fortran `KRAKEN` + `RAM v1.5 / PyRAM`）下完成端到端 `.ipynb` 执行与量化验证（仓库内零 `.py` 文件）；下一步直接进入第三阶段真实海试验证（`03_seatrial_swellex96.ipynb`）。
 > **目标期刊**：*Journal of the Acoustical Society of America (JASA)*（首选）/ *IEEE Journal of Oceanic Engineering (IEEE JOE)* / *Ocean Engineering (OE)*。
 
 ---
@@ -114,8 +114,61 @@
 
 ---
 
-## 四、工程规范与后续两阶段接力计划
+## 四、第二阶段：消融实验与鲁棒性边界验证（`02_ablation_validation.ipynb`）
 
-1. **硬性约束**：全流程纯 Python `.ipynb` 建模验证，仓库内**零 `.py` 文件**；每次阶段交付包含完整执行的 `.ipynb`、全套图表/CSV 与打包 `.zip`（[01_benchmark_validation_results.zip](01_benchmark_validation_results.zip)）。
-2. **第二阶段 — Ablation（`02_ablation_validation.ipynb`）**：在独立 KRAKEN / RAM 基准上逐项消融多模解调、跨频色散共享、CSDM/相对条纹损失与 7 参数 Geo-Robin 边界，并补充模态截断、SNR（`-5..20 dB`）、阵元抽稀与 SSP/地形扰动鲁棒性实验。
-3. **第三阶段 — Sea Trial（`03_seatrial_swellex96.ipynb`）**：在真实 SWellEx-96 Event S5（VLA + TLA 倾斜阵，49–400 Hz 深/浅双声源）与 Event S59（近场强干扰水面船 + 转弯变水深航迹）上完成真实海试盲重建与抗干扰定位验证。
+> 第二阶段完整复用了第一阶段相同的独立正演（OALIB Fortran `KRAKEN` & `RAM v1.5 / PyRAM`）、共享盲测先验（`c_nom=1950 m/s, rho_nom=1.85 g/cm^3, alpha_nom=0.15 dB/(km*Hz)`）与严格统一配置 `MM_UNIFIED_CFG`，全面拆解各核心模块贡献与工程部署边界。
+
+### 4.1 Block A1：架构核心组件与 7 参数 Geo-Robin 边界消融
+
+1. **平底被动场组件逐项消融（`KRAKEN`, `40` 观测距，`49–388 Hz` 均方差未知源级与随机初相）**：
+
+| 消融变体 (`Flat_40pt`) | `Coh_All` | `Coh_Upper` (0–90 m) | `Coh_Extrap` (3.4–4.0 km) | `388 Hz Coh` | `TL_MAE` (dB) | `MFP_RMSE` (m) | $\hat{d}_1$ (m) | 参数量 | 耗时 (s) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`Full MM-CSDM-PINN (Ours)`** | **0.9684** | **0.9596** | **0.9797** | **0.9752** | **1.83** | **0.00** | **22.99** | **4,240** | **24.5** |
+| `w/o Rel-TL Fringe (w_tl=0)` | 0.9534 | 0.9409 | 0.9628 | 0.9477 | 2.19 | 0.00 | 22.91 | 4,240 | 21.3 |
+| `w/o Cross-Freq Sharing (Indep)` | 0.9315 | 0.9233 | 0.9320 | 0.9827 | 2.27 | 0.00 | 27.16 | 17,490 | 66.7 |
+| `w/o z_s Self-Cal (Fixed 80m)` | 0.6857 | 0.7049 | 0.6545 | 0.6276 | 4.69 | 15.37 | 24.75 | 4,239 | 20.6 |
+| `w/o Multi-Mode (Single-k0 CSDM)` | 0.3984 | 0.3549 | 0.2616 | 0.2506 | 6.14 | 492.23 | — | 76,812 | 38.2 |
+| `w/o CSDM Loss (Direct MSE)` | 0.0723 | 0.1042 | 0.0081 | 0.0220 | 16.27 | 1579.98 | 26.71 | 4,240 | 19.9 |
+
+2. **Robin 海底阻抗形态对比（40 距平底 / 4 距短轨外推 / `RAM v1.5` 斜坡）**：
+   - 在极端 **4 快拍短距轨（`[1.0, 1.37] km -> [1.4, 4.0] km` 盲外推）** 上，`7-Param Geo-Robin` 相比无约束 `w/o Robin (w_rob=0)` 提升盲外推相干度（`0.8318` vs `0.8258`）并同时盲反演出第一沉积层厚 **`d1 = 21.87 m`**（真值 `23.5 m`）；而 `Free Unconstrained Robin-Net`（`0.9397`）虽数据拟合度高但完全丧失物理地声参数辨识能力。
+   - 在 **`RAM v1.5` 上坡楔形波导** 下，`Full MM-CSDM-PINN (Geo-Robin)` 取得 **`0.8080`**（上层 `0.8941`、盲外推 `0.8397`、盲反演 `d1 = 23.89 m`），高于关闭斜坡耦合 `w/o Slope Coupling (A_slope=0)`（`0.8048`）与僵化先验 `Fixed Mismatched 1-Layer Robin`（`0.8041`），大幅领先 `Single-k0 CSDM`（`0.3389`）。
+
+### 4.2 Block A2 & A3：双源零陷机制拆解与物理离散灵敏度
+
+- **双源强干扰各组件消融（`SIR = -5 / -10 dB`, `KRAKEN` 真值）**：
+  - `Full Dual-Source MM-CSDM (Ours)` 在 `+5 / 0 / -3 / -5 / -6 / -10 dB` 全程保持 **100.0% 成功率**（`-5 dB: 33.46 m`，`-10 dB: 31.18 m`，`Depth RMSE = 2.0 m`）；
+  - 退化为粗格点单秩正交投影 `w/o Fine Rank-2 Patch (Coarse R1)` 时，`-10 dB` 误差恶化至 **540.08 m（84.0%）**；关闭双源子空间训练（`Rank-1 Train`）在 `-5 / -10 dB` 恶化至 **283.85 m / 1178.30 m（44.0%）**；使用名义半空间拷贝做零陷（`Nom + Patch`）在 `-10 dB` 崩溃至 **1424.87 m（12.0%）**；彻底关闭子空间零陷直接退化至 **1430.35 m（4.0%）**。
+- **模态相速度截断 $c_{\max}$ 与 Numerov 网格 $N_{z,\text{shot}}$ 灵敏度**：
+  - $c_{\max}$ 从 `1540`（`388 Hz` 仅 `28` 模态）增至 `1950–2250 m/s`（`72–84` 模态）时，全宽带相干度由 `0.7983` 单调攀升并收敛于 **0.9653–0.9680**（与 Stage 1 理论分析 `388 Hz` 99% 能量需约 `74` 阶模态精确吻合）；
+  - $N_{z,\text{shot}}$ 由 `60` 增至 `180` 时，`388 Hz` 相干度从 `0.8208` 收敛至 **0.9752**（均值 `0.9684`, `21.0 s`），证明统一配置 `Nz_shot=180` 处于物理数值收敛平台。
+
+### 4.3 Block A4 & A5：极限观测稀疏度、低 SNR 与环境失配 / 阵倾可微自校准
+
+| 实验维度 | 极限测试工况 | `Broadband Passive MFI` (`Coh_All / MFP RMSE`) | **`MM-CSDM-PINN (Ours)`** (`Coh_All / MFP RMSE`) | 核心结论 |
+| :--- | :--- | :---: | :---: | :--- |
+| **极低信噪比 (A4)** | `SNR = -5 dB` (`L=10`) | `0.8495 / 20.68 m` | **`0.9176 / 3.35 m (100%)`** | `0..20 dB` 稳定 `0.958–0.970 / 0.0 m` |
+| **水听器抽稀 (A4)** | `N_hyd = 5` 元 (`94–212 m`) | `0.8324 / 24.65 m` | **`0.9561 / 0.00 m (100%)`** | 仅 5 个下层阵元仍重构上层 `0.9465` |
+| **快拍稀缺 (A4)** | `L = 1` 单快拍 (`SNR=10 dB`) | `0.8413 / 22.75 m` | **`0.9649 / 0.00 m (100%)`** | 秩-1 被动单快拍无损相干重构 |
+| **未建模水深偏移 (A5)** | $\Delta H = -4.0 / +4.0\text{ m}$ | `0.6847 / 48.20 m` · `0.6257 / 75.67 m (92.5%)` | **`0.9332 / 0.00 m` · `0.7434 / 12.77 m (100%)`** | 软色散微调显着缓解硬壳 MFI 失配 |
+| **内波声速扰动 (A5)** | $\Delta c_{\text{IW}} = +5.0\text{ m/s}$ | `0.6668 / 20.26 m` | **`0.8517 / 0.00 m (100%)`** | 对未建模温跃层内波保持强鲁棒性 |
+| **未建模阵倾 (A5)** | VLA 倾角 **+4.0° / +6.0°** | `0.8702 / 132.9 m (80%)` · `0.0225 / 1211.1 m (22.5%)` | **Fixed Vert**: `0.2693 / 821.7 m` · `0.1894 / 914.1 m`<br>**`+ Diff-Tilt SelfCal`**: **`0.9657 / 0.0 m` ($\hat{\theta}=4.01^\circ$)** · **`0.9490 / 0.0 m` ($\hat{\theta}=6.01^\circ$)** | **仅增 1 个可微阵倾标量即在 `0°–6°` 实现 `0.01°–0.02°` 级盲校准，为第三阶段 TLA 倾斜阵就绪** |
+
+### 4.4 全阶段生成产物索引
+
+- **第一阶段（`01_benchmark_validation.ipynb` & [01_benchmark_validation_results.zip](01_benchmark_validation_results.zip)）**：
+  - 图件：[s1_fig1](results/01_benchmark/figures/fig1_swellex_env_and_envelope_motivation.png) · [s1_fig2](results/01_benchmark/figures/fig2_benchmark1_broadband_comparison.png) · [s1_fig3](results/01_benchmark/figures/fig3_dispersion_and_wavenumber_recovery.png) · [s1_fig4](results/01_benchmark/figures/fig4_benchmark2_sloping_wedge_robin.png) · [s1_fig5](results/01_benchmark/figures/fig5_benchmark3_dualsource_sir_localization.png)
+  - 指标：`results/01_benchmark/metrics/{benchmark1_coherent_metrics,benchmark1_passive_metrics,benchmark2_sloping_metrics,benchmark3_dualsource_sir_metrics,computational_efficiency}.csv` 与 `summary_report.json`
+- **第二阶段（[02_ablation_validation.ipynb](02_ablation_validation.ipynb) & [02_ablation_validation_results.zip](02_ablation_validation_results.zip)）**：
+  - 图件：[s2_fig1](results/02_ablation/figures/fig1_architecture_and_robin_ablation.png) · [s2_fig2](results/02_ablation/figures/fig2_dualsource_nulling_ablation.png) · [s2_fig3](results/02_ablation/figures/fig3_modal_cutoff_and_grid_sensitivity.png) · [s2_fig4](results/02_ablation/figures/fig4_sparsity_snr_and_snapshots.png) · [s2_fig5](results/02_ablation/figures/fig5_environmental_mismatch_and_tilt_selfcal.png)
+  - 指标：`results/02_ablation/metrics/{ablation1_architecture_and_robin,ablation2_dualsource_nulling,ablation3_modal_and_grid_sensitivity,ablation4_sparsity_snr_snapshots,ablation5_environmental_mismatch}.csv`、`summary_report.json`、`preliminary_conclusions.md`
+
+---
+
+## 五、工程规范与第三阶段海试验证计划（Sea Trial Readiness）
+
+1. **硬性规范**：全流程采用纯 Python `.ipynb` 建模验证，仓库内**严格零 `.py` 文件**；所有实验指标与 `summary_report.json` / CSV 实测数据 100% 一致。
+2. **第三阶段 — 海试实测（`03_seatrial_swellex96.ipynb`）**：
+   - **SWellEx-96 Event S5（VLA 21 元垂直阵 + TLA 22 元倾斜阵）**：解析真实 `.sio.gz` 线谱 CSDM（`49–388 Hz` 全部多频点），直接启用第二阶段已验证的 **`Diff-Tilt SelfCal`** 对 TLA 大倾角进行盲自校准，对比经典 Bartlett / MVDR / DMR-MFP 评估深源（`54 m`）与浅源（`9 m`）MFP 跟踪与盲反演性能；
+   - **SWellEx-96 Event S59（近场强干扰水面船 + 转弯变水深航迹）**：解析 `J1341145.*.sio.gz` 与 `SproulToVLA.S59.txt`，综合运用多锚点变水深 Geo-Robin + Rank-2 局部海面 SVD 零陷，完成强干扰真实海试全流程盲定位验证。

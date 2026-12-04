@@ -1,0 +1,428 @@
+{
+  "a1_flat_40pt": {
+    "Full MM-CSDM-PINN (Ours)": {
+      "Coh_All": 0.9684,
+      "Coh_Upper": 0.9596,
+      "Coh_Extrap": 0.9797,
+      "Coh_388Hz": 0.9752,
+      "TL_MAE_dB": 1.827,
+      "MFP_RMSE_m": 0.0,
+      "Est_d1_m": 22.9877,
+      "dk_MAE_rad_m": 0.001
+    },
+    "w/o CSDM Loss (Direct MSE)": {
+      "Coh_All": 0.0723,
+      "Coh_Upper": 0.1042,
+      "Coh_Extrap": 0.0081,
+      "Coh_388Hz": 0.022,
+      "TL_MAE_dB": 16.2699,
+      "MFP_RMSE_m": 1579.9814,
+      "Est_d1_m": 26.7092,
+      "dk_MAE_rad_m": 0.0469
+    },
+    "w/o z_s Self-Cal (Fixed 80m)": {
+      "Coh_All": 0.6857,
+      "Coh_Upper": 0.7049,
+      "Coh_Extrap": 0.6545,
+      "Coh_388Hz": 0.6276,
+      "TL_MAE_dB": 4.6878,
+      "MFP_RMSE_m": 15.3704,
+      "Est_d1_m": 24.7461,
+      "dk_MAE_rad_m": 0.0016
+    },
+    "w/o Cross-Freq Sharing (Indep)": {
+      "Coh_All": 0.9315,
+      "Coh_Upper": 0.9233,
+      "Coh_Extrap": 0.932,
+      "Coh_388Hz": 0.9827,
+      "TL_MAE_dB": 2.2728,
+      "MFP_RMSE_m": 0.0,
+      "Est_d1_m": 27.1553,
+      "dk_MAE_rad_m": 0.0011
+    },
+    "w/o Rel-TL Fringe (w_tl=0)": {
+      "Coh_All": 0.9534,
+      "Coh_Upper": 0.9409,
+      "Coh_Extrap": 0.9628,
+      "Coh_388Hz": 0.9477,
+      "TL_MAE_dB": 2.1915,
+      "MFP_RMSE_m": 0.0,
+      "Est_d1_m": 22.9087,
+      "dk_MAE_rad_m": 0.0011
+    },
+    "Fixed Mismatched 1-Layer Robin": {
+      "Coh_All": 0.9563,
+      "Coh_Upper": 0.9423,
+      "Coh_Extrap": 0.964,
+      "Coh_388Hz": 0.9198,
+      "TL_MAE_dB": 2.1241,
+      "MFP_RMSE_m": 0.0,
+      "Est_d1_m": 25.0,
+      "dk_MAE_rad_m": 0.001
+    },
+    "Free Unconstrained Robin-Net": {
+      "Coh_All": 0.9753,
+      "Coh_Upper": 0.9684,
+      "Coh_Extrap": 0.9834,
+      "Coh_388Hz": 0.9864,
+      "TL_MAE_dB": 1.6105,
+      "MFP_RMSE_m": 0.0,
+      "Est_d1_m": 25.0,
+      "dk_MAE_rad_m": 0.0009
+    },
+    "w/o Robin BC (w_rob=0)": {
+      "Coh_All": 0.9784,
+      "Coh_Upper": 0.9724,
+      "Coh_Extrap": 0.985,
+      "Coh_388Hz": 0.9927,
+      "TL_MAE_dB": 1.4653,
+      "MFP_RMSE_m": 0.0,
+      "Est_d1_m": 25.0,
+      "dk_MAE_rad_m": 0.0009
+    },
+    "w/o Multi-Mode (Single-k0 CSDM)": {
+      "Coh_All": 0.3984,
+      "Coh_Upper": 0.3549,
+      "Coh_Extrap": 0.2616,
+      "Coh_388Hz": 0.2506,
+      "TL_MAE_dB": 6.1394,
+      "MFP_RMSE_m": 492.2309,
+      "Est_d1_m": NaN,
+      "dk_MAE_rad_m": NaN
+    }
+  },
+  "a1_short_4pt": {
+    "7-Param Geo-Robin (Ours)": {
+      "Coh_All": 0.8862,
+      "Coh_Extrap": 0.8318,
+      "MFP_RMSE_m": 4.7434,
+      "Est_d1_m": 21.8737
+    },
+    "Free Unconstrained Robin-Net": {
+      "Coh_All": 0.9554,
+      "Coh_Extrap": 0.9397,
+      "MFP_RMSE_m": 8.8741,
+      "Est_d1_m": NaN
+    },
+    "Fixed Mismatched 1-Layer Robin": {
+      "Coh_All": 0.906,
+      "Coh_Extrap": 0.8782,
+      "MFP_RMSE_m": 0.0,
+      "Est_d1_m": NaN
+    },
+    "w/o Robin BC (w_rob=0)": {
+      "Coh_All": 0.9026,
+      "Coh_Extrap": 0.8258,
+      "MFP_RMSE_m": 4.7434,
+      "Est_d1_m": NaN
+    }
+  },
+  "a1_wedge_ram": {
+    "Full MM-CSDM-PINN (Geo-Robin)": {
+      "Coh_All": 0.808,
+      "Coh_Upper": 0.8941,
+      "Coh_Extrap": 0.8397,
+      "Coh_388Hz": 0.5675,
+      "Est_d1_m": 23.8902
+    },
+    "w/o Slope Coupling (A_slope=0)": {
+      "Coh_All": 0.8048,
+      "Coh_Upper": 0.8911,
+      "Coh_Extrap": 0.8373,
+      "Coh_388Hz": 0.5628,
+      "Est_d1_m": 23.7173
+    },
+    "Fixed Mismatched 1-Layer Robin": {
+      "Coh_All": 0.8041,
+      "Coh_Upper": 0.8913,
+      "Coh_Extrap": 0.836,
+      "Coh_388Hz": 0.5514,
+      "Est_d1_m": NaN
+    },
+    "Free Unconstrained Robin-Net": {
+      "Coh_All": 0.8171,
+      "Coh_Upper": 0.9022,
+      "Coh_Extrap": 0.8531,
+      "Coh_388Hz": 0.5734,
+      "Est_d1_m": NaN
+    },
+    "w/o Robin BC (w_rob=0)": {
+      "Coh_All": 0.816,
+      "Coh_Upper": 0.8997,
+      "Coh_Extrap": 0.8405,
+      "Coh_388Hz": 0.5732,
+      "Est_d1_m": NaN
+    },
+    "w/o Multi-Mode (Single-k0 CSDM)": {
+      "Coh_All": 0.3389,
+      "Coh_Upper": 0.3279,
+      "Coh_Extrap": 0.297,
+      "Coh_388Hz": 0.2314,
+      "Est_d1_m": NaN
+    }
+  },
+  "a2_sir_neg5": {
+    "w/o Subspace Nulling (Single-Source)": {
+      "Range_RMSE_m": 1430.86,
+      "Depth_RMSE_m": 46.51,
+      "Success_100m_pct": 4.0,
+      "PSR_dB": 9.32
+    },
+    "Full Dual-Source MM-CSDM (Ours)": {
+      "Range_RMSE_m": 33.46,
+      "Depth_RMSE_m": 2.0,
+      "Success_100m_pct": 100.0,
+      "PSR_dB": 7.66
+    },
+    "w/o Fine Rank-2 Patch (Coarse R1)": {
+      "Range_RMSE_m": 33.83,
+      "Depth_RMSE_m": 2.0,
+      "Success_100m_pct": 100.0,
+      "PSR_dB": 7.47
+    },
+    "w/o Depth Gate (Always Null Top)": {
+      "Range_RMSE_m": 33.46,
+      "Depth_RMSE_m": 2.0,
+      "Success_100m_pct": 100.0,
+      "PSR_dB": 7.66
+    },
+    "w/o Rank-2 Training (Rank-1 Train)": {
+      "Range_RMSE_m": 283.85,
+      "Depth_RMSE_m": 14.93,
+      "Success_100m_pct": 96.0,
+      "PSR_dB": 5.87
+    },
+    "w/o Learned Manifold (Nom + Patch)": {
+      "Range_RMSE_m": 105.02,
+      "Depth_RMSE_m": 4.54,
+      "Success_100m_pct": 80.0,
+      "PSR_dB": 4.8
+    }
+  },
+  "a2_sir_neg10": {
+    "w/o Subspace Nulling (Single-Source)": {
+      "Range_RMSE_m": 1430.35,
+      "Depth_RMSE_m": 46.68,
+      "Success_100m_pct": 4.0,
+      "PSR_dB": 10.71
+    },
+    "Full Dual-Source MM-CSDM (Ours)": {
+      "Range_RMSE_m": 31.18,
+      "Depth_RMSE_m": 2.0,
+      "Success_100m_pct": 100.0,
+      "PSR_dB": 6.83
+    },
+    "w/o Fine Rank-2 Patch (Coarse R1)": {
+      "Range_RMSE_m": 540.08,
+      "Depth_RMSE_m": 13.72,
+      "Success_100m_pct": 84.0,
+      "PSR_dB": 6.35
+    },
+    "w/o Depth Gate (Always Null Top)": {
+      "Range_RMSE_m": 31.18,
+      "Depth_RMSE_m": 2.0,
+      "Success_100m_pct": 100.0,
+      "PSR_dB": 6.83
+    },
+    "w/o Rank-2 Training (Rank-1 Train)": {
+      "Range_RMSE_m": 1178.3,
+      "Depth_RMSE_m": 25.15,
+      "Success_100m_pct": 44.0,
+      "PSR_dB": 5.17
+    },
+    "w/o Learned Manifold (Nom + Patch)": {
+      "Range_RMSE_m": 1424.87,
+      "Depth_RMSE_m": 46.68,
+      "Success_100m_pct": 12.0,
+      "PSR_dB": 4.97
+    }
+  },
+  "a3_modal_cmax": {
+    "1540.0": {
+      "M_388Hz": 28,
+      "M_Total": 81,
+      "Coh_All": 0.7983,
+      "Coh_388Hz": 0.8709,
+      "MFP_RMSE_m": 6.7082,
+      "Train_Time_s": 16.7111
+    },
+    "1600.0": {
+      "M_388Hz": 40,
+      "M_Total": 120,
+      "Coh_All": 0.9001,
+      "Coh_388Hz": 0.9555,
+      "MFP_RMSE_m": 0.0,
+      "Train_Time_s": 18.3824
+    },
+    "1700.0": {
+      "M_388Hz": 54,
+      "M_Total": 161,
+      "Coh_All": 0.9236,
+      "Coh_388Hz": 0.9401,
+      "MFP_RMSE_m": 0.0,
+      "Train_Time_s": 20.4811
+    },
+    "1800.0": {
+      "M_388Hz": 63,
+      "M_Total": 189,
+      "Coh_All": 0.9608,
+      "Coh_388Hz": 0.9618,
+      "MFP_RMSE_m": 0.0,
+      "Train_Time_s": 20.0478
+    },
+    "1950.0": {
+      "M_388Hz": 72,
+      "M_Total": 218,
+      "Coh_All": 0.9653,
+      "Coh_388Hz": 0.9595,
+      "MFP_RMSE_m": 0.0,
+      "Train_Time_s": 20.5662
+    },
+    "2250.0": {
+      "M_388Hz": 84,
+      "M_Total": 252,
+      "Coh_All": 0.968,
+      "Coh_388Hz": 0.9749,
+      "MFP_RMSE_m": 0.0,
+      "Train_Time_s": 21.0782
+    }
+  },
+  "a3_numerov_nz": {
+    "60.0": {
+      "Coh_All": 0.9317,
+      "Coh_388Hz": 0.8208,
+      "MFP_RMSE_m": 0.0,
+      "Train_Time_s": 11.6733
+    },
+    "90.0": {
+      "Coh_All": 0.9573,
+      "Coh_388Hz": 0.9263,
+      "MFP_RMSE_m": 0.0,
+      "Train_Time_s": 14.1077
+    },
+    "120.0": {
+      "Coh_All": 0.9648,
+      "Coh_388Hz": 0.955,
+      "MFP_RMSE_m": 0.0,
+      "Train_Time_s": 16.9702
+    },
+    "180.0": {
+      "Coh_All": 0.9684,
+      "Coh_388Hz": 0.9752,
+      "MFP_RMSE_m": 0.0,
+      "Train_Time_s": 21.0012
+    },
+    "240.0": {
+      "Coh_All": 0.9651,
+      "Coh_388Hz": 0.951,
+      "MFP_RMSE_m": 0.0,
+      "Train_Time_s": 27.8788
+    }
+  },
+  "a4_snr_neg5": {
+    "Broadband Passive MFI": {
+      "Coh_All": 0.8495,
+      "Coh_Upper": 0.8431,
+      "MFP_RMSE_m": 20.6761,
+      "MFP_Succ_pct": 100.0
+    },
+    "MM-CSDM-PINN (Ours)": {
+      "Coh_All": 0.9176,
+      "Coh_Upper": 0.9058,
+      "MFP_RMSE_m": 3.3541,
+      "MFP_Succ_pct": 100.0
+    }
+  },
+  "a4_nhyd_5": {
+    "Broadband Passive MFI": {
+      "Coh_All": 0.8324,
+      "Coh_Upper": 0.826,
+      "MFP_RMSE_m": 24.6475,
+      "MFP_Succ_pct": 100.0
+    },
+    "MM-CSDM-PINN (Ours)": {
+      "Coh_All": 0.9561,
+      "Coh_Upper": 0.9465,
+      "MFP_RMSE_m": 0.0,
+      "MFP_Succ_pct": 100.0
+    }
+  },
+  "a4_snap_L1": {
+    "Broadband Passive MFI": {
+      "Coh_All": 0.8413,
+      "Coh_Upper": 0.8327,
+      "MFP_RMSE_m": 22.7486,
+      "MFP_Succ_pct": 100.0
+    },
+    "MM-CSDM-PINN (Ours)": {
+      "Coh_All": 0.9649,
+      "Coh_Upper": 0.9555,
+      "MFP_RMSE_m": 0.0,
+      "MFP_Succ_pct": 100.0
+    }
+  },
+  "a5_tilt_4deg": {
+    "Broadband Passive MFI": {
+      "Coh_All": 0.8702,
+      "MFP_RMSE_m": 132.9215,
+      "MFP_Succ_pct": 80.0,
+      "Est_Tilt_deg": NaN
+    },
+    "MM-CSDM-PINN (Fixed Vertical)": {
+      "Coh_All": 0.2693,
+      "MFP_RMSE_m": 821.6557,
+      "MFP_Succ_pct": 57.5,
+      "Est_Tilt_deg": NaN
+    },
+    "MM-CSDM-PINN + Diff-Tilt SelfCal": {
+      "Coh_All": 0.9657,
+      "MFP_RMSE_m": 0.0,
+      "MFP_Succ_pct": 100.0,
+      "Est_Tilt_deg": 4.0079
+    }
+  },
+  "a5_tilt_6deg": {
+    "Broadband Passive MFI": {
+      "Coh_All": 0.0225,
+      "MFP_RMSE_m": 1211.0538,
+      "MFP_Succ_pct": 22.5,
+      "Est_Tilt_deg": NaN
+    },
+    "MM-CSDM-PINN (Fixed Vertical)": {
+      "Coh_All": 0.1894,
+      "MFP_RMSE_m": 914.1451,
+      "MFP_Succ_pct": 40.0,
+      "Est_Tilt_deg": NaN
+    },
+    "MM-CSDM-PINN + Diff-Tilt SelfCal": {
+      "Coh_All": 0.949,
+      "MFP_RMSE_m": 0.0,
+      "MFP_Succ_pct": 100.0,
+      "Est_Tilt_deg": 6.0077
+    }
+  },
+  "a5_bathy_plus4m": {
+    "Broadband Passive MFI": {
+      "Coh_All": 0.6257,
+      "MFP_RMSE_m": 75.672,
+      "MFP_Succ_pct": 92.5
+    },
+    "MM-CSDM-PINN (Ours)": {
+      "Coh_All": 0.7434,
+      "MFP_RMSE_m": 12.772,
+      "MFP_Succ_pct": 100.0
+    }
+  },
+  "a5_iw_plus5mps": {
+    "Broadband Passive MFI": {
+      "Coh_All": 0.6668,
+      "MFP_RMSE_m": 20.2639,
+      "MFP_Succ_pct": 100.0
+    },
+    "MM-CSDM-PINN (Ours)": {
+      "Coh_All": 0.8517,
+      "MFP_RMSE_m": 0.0,
+      "MFP_Succ_pct": 100.0
+    }
+  }
+}
