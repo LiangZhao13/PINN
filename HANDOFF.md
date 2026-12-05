@@ -166,9 +166,30 @@
 
 ---
 
-## 五、工程规范与第三阶段海试验证计划（Sea Trial Readiness）
+## 五、第三阶段海试数据验证（SWellEx-96）
 
-1. **硬性规范**：全流程采用纯 Python `.ipynb` 建模验证，仓库内**严格零 `.py` 文件**；所有实验指标与 `summary_report.json` / CSV 实测数据 100% 一致。
-2. **第三阶段 — 海试实测（`03_seatrial_swellex96.ipynb`）**：
-   - **SWellEx-96 Event S5（VLA 21 元垂直阵 + TLA 22 元倾斜阵）**：解析真实 `.sio.gz` 线谱 CSDM（`49–388 Hz` 全部多频点），直接启用第二阶段已验证的 **`Diff-Tilt SelfCal`** 对 TLA 大倾角进行盲自校准，对比经典 Bartlett / MVDR / DMR-MFP 评估深源（`54 m`）与浅源（`9 m`）MFP 跟踪与盲反演性能；
-   - **SWellEx-96 Event S59（近场强干扰水面船 + 转弯变水深航迹）**：解析 `J1341145.*.sio.gz` 与 `SproulToVLA.S59.txt`，综合运用多锚点变水深 Geo-Robin + Rank-2 局部海面 SVD 零陷，完成强干扰真实海试全流程盲定位验证。
+第三阶段的 S5、S59 实验单元已执行并保存。最终汇总从该次运行提交的 5 张图和 5 份 CSV 续跑，校验了 60 条指标记录。交付包包含完整 notebook、当前交接文档、图表、CSV、JSON 汇总和结论报告。
+
+### 5.1 S5 VLA 稀疏校准与测距
+
+- **留出阵元和时间窗**。用已知 GPS 距离做稀疏校准后，Diff-Tilt SelfCal 在联合留出的时间窗和 7 个水听器上取得 **0.4161** 的 CSDM 相干度，宽带被动 MFI 为 **0.3966**。5.3–8.6 km 窗口上分别为 **0.2258** 和 **0.2327**。
+- **不使用 GPS 拟合的跟踪**。深源 J-15 的原始 GPS 测距 RMSE 为 **284.1 m**，被动 MFI 为 **223.0 m**。浅源 J-13 分别为 **347.5 m** 和 **1610.4 m**。这里用 GPS 距离评分，原位 CSDM 相干度反映事件内拟合，留出表现见上一个实验。
+
+### 5.2 S5 TLA 阵倾自校准
+
+- 深源和浅源的估计倾角分别为 **44.67°** 和 **45.76°**，测量值为 **43.50°**。校准使用名义阵元间距，浅源使用深源的倾角与径向投影估计初始化。
+- 离线 Viterbi 测距 RMSE 分别为 **297.9 m** 和 **466.5 m**，优于固定垂直阵假设。使用实测三维阵几何和 Bachman 海底模型的参考分别为 **235.6 m** 和 **446.2 m**。
+
+### 5.3 S59 船干扰与变水深航迹
+
+- **原始高声源级 Set 1**。双源处理的原始 GPS 测距 RMSE 为 **404.2 m**，Bartlett 为 **370.7 m**。零陷门触发 **0** 次。
+- **原始低声源级 Set 2**。相对于共享学习阵列响应的无零陷处理，双源零陷将中位绝对误差从 **1642.3 m** 降到 **527.0 m**，将 400 m 内锁定率从 **25.9%** 提升到 **48.1%**。原始 RMSE 从 **1769.8 m** 上升到 **2250.3 m**。
+- **实测 CSDM 的受控混合**。将目标频点与邻频干扰 CSDM 按设定比例相加。在 **−5 dB** 下，双源与单源 RMSE 分别为 **370.3 m** 和 **1370.4 m**。−5 dB 混合也用于拟合，其他 SIR 沿用同一批录音窗口。−10 dB 下双源 RMSE 为 **1886.0 m**。
+- **Geo-Robin**。五组上层沉积厚度估计为 **21.48–26.75 m**，调查参考为 **23.5 m**。上层声速估计为 **1895–1900 m/s**，偏离调查值，宜按等效阻抗解释。
+
+### 5.4 交付与复现
+
+- 第三阶段在 .ipynb 内完成建模及导出，仓库保持零 .py 文件。直接再生成报告时，在仓库根目录运行 notebook 的共享设置单元和最后一个导出单元。全量重跑沿用 OALIB KRAKEN，并需要相应的 SWellEx-96 原始波形、GPS 日志和测深数据。
+- Notebook 和压缩包。[03_seatrial_swellex96.ipynb](03_seatrial_swellex96.ipynb) · [03_seatrial_swellex96_results.zip](03_seatrial_swellex96_results.zip)
+- 五张图。[实测概览](results/03_seatrial/figures/fig1_swellex96_seatrial_overview_and_spectrograms.png) · [S5 VLA](results/03_seatrial/figures/fig2_s5_vla_broadband_tracking_and_csdm.png) · [S5 TLA](results/03_seatrial/figures/fig3_s5_tla_blind_tilt_selfcal.png) · [S59](results/03_seatrial/figures/fig4_s59_interference_nulling_and_loop_tracking.png) · [跨事件汇总](results/03_seatrial/figures/fig5_cross_event_synthesis_and_geoacoustic_consistency.png)
+- 五份指标和汇总。[VLA 跟踪](results/03_seatrial/metrics/seatrial1_s5_vla_tracking_and_coherence.csv) · [VLA 留出评估](results/03_seatrial/metrics/seatrial1b_s5_vla_hydrophone_extrapolation.csv) · [TLA 校准](results/03_seatrial/metrics/seatrial2_s5_tla_tilt_selfcal.csv) · [S59 定位](results/03_seatrial/metrics/seatrial3_s59_interference_localization.csv) · [Geo-Robin 对照](results/03_seatrial/metrics/seatrial_cross_event_geoacoustic_summary.csv) · [JSON 汇总](results/03_seatrial/metrics/summary_report.json) · [实验结论](results/03_seatrial/metrics/preliminary_conclusions.md)
