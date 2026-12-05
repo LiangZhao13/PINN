@@ -1,6 +1,6 @@
 # Research Handoff — 方向一：多模解调宽带与相位无关水声物理信息神经网络（MM-CSDM-PINN）
 
-> **阶段状态**：第一、二阶段已完成独立求解器仿真与消融。第三阶段从 SWellEx‑96 S5 原始波形重跑，聚焦稀疏阵列条件下宽带响应的航段和阵元联合留出验证。
+> **阶段状态**：第一、二阶段已完成独立求解器仿真与消融。第三阶段已从 SWellEx‑96 S5 原始波形重跑，比较本文方法与三类文献 PINN 的五种配置，覆盖深浅两套声源频点及航段和阵元留出。
 > **目标期刊**：*Journal of the Acoustical Society of America (JASA)*（首选）/ *IEEE Journal of Oceanic Engineering (IEEE JOE)* / *Ocean Engineering (OE)*。
 
 ---
@@ -166,30 +166,71 @@
 
 ---
 
-## 五、第三阶段海试验证（SWellEx-96 S5）
+## 五、第三阶段海试验证（SWellEx‑96 S5）
 
-本阶段验证多模 CSDM 配置能否以稀疏校准预测未观测阵元和航段的宽带阵列响应。研究使用 S5 深源 J‑15 的 13 个标称频点（49–388 Hz）。GPS 拖船距离作为阵列响应预测的距离坐标。以下是同一分割按同一协议从原始波形重跑的结果。
+从 S5 VLA 原始 .sio 波形重跑，使用深源 J‑15 和浅源 J‑13。任务是在已知拖船距离处预测阵列响应。两套频点来自同一 S5 事件。使用 KRAKEN 2025.9.6 Linux 构建、官方 CTD、阵元深度和拖船距离。各场景内所有方法使用同一分割和声学校准数据。
 
-### 5.1 严格联合留出
+### 5.1 文献对照与观测协议
 
-21 个水听器先划分为 14 个校准阵元和 7 个留出阵元，各组独立选频、估计 SNR 和构建去噪后的 CSDM。训练使用 23–56 分钟区间中的 **14 个校准窗**，测试使用 22 分钟前及 57 分钟起的 **33 个 CW 测试窗**。两种拟合方法共用声学校准划分。名义半空间 KRAKEN 使用给定环境参数计算参考阵列响应。
+| 方法 | 数据项与配置 |
+| --- | --- |
+| OceanPINN（幅度） | Park 等的单参考波数、复包络和 Helmholtz 残差，从校准 CSDM 对角线提取均方根幅度，使用名义垂直 VLA。 |
+| PreT‑OceanPINN（幅度） | 在名义 KRAKEN 合成复包络场上预训练，再对同一批实测校准幅度微调，使用名义垂直 VLA。 |
+| OceanPINN + CSDM | 文献包络骨架，接入相位不变 CSDM 与相对声级项，拟合一个表观阵倾参数。 |
+| PreT‑OceanPINN + CSDM | 在名义 KRAKEN 场预训练后，以与上一行相同的 CSDM 和阵倾自由度适配。 |
+| Adaptive PINN + CSDM | 文献启发的梯度自适应加权，使用本仓库的梯度范数比和指数滑动平均实现，接入相同 CSDM 与阵倾自由度。 |
+| MM‑CSDM‑PINN | 本文多模传播模型，共享同一校准观测和表观阵倾自由度，采用两层等效 Robin 约束。 |
 
-### 5.2 实测证据
+文献模型为本仓库重实现。CSDM 版本是为共同实测任务适配的版本。文献 PINN 采用逐频训练，S5 微调 900 步。PreT 合成预训练 500 步。本文采用 240 步联合宽带优化。所有结果使用同一固定训练种子，算法配置各自报告。 [OceanPINN](https://doi.org/10.1121/10.0025235) · [PreT‑OceanPINN](https://doi.org/10.1121/10.0039871) · [Adaptive PINN](https://pubmed.ncbi.nlm.nih.gov/40454769/)
 
-主指标对全部留出窗和 13 个频点取均值。差值为本文配置减对照，95% 区间对两个测试航段分别按 5 分钟块配对重采样。
+21 个水听器先分为 14 路校准和 7 路留出，再分别选频、估计 SNR、构建 CSDM。校准从 23–56 分钟间抽取 CW 窗，测试使用 22 分钟前与 57 分钟起的 CW 窗。声学门限为平均音调 SNR ≥ 4 dB。两个留出航段分别按五分钟块做配对重采样。
 
-| 方法 | 联合留出 CSDM 相干度 | 本文配置减对照 | 95% 配对分块区间 |
-| --- | ---: | ---: | ---: |
-| 多模 CSDM-PINN（本文配置） | 0.3201 | — | — |
-| 单参考波数 CSDM-PINN | 0.2364 | +0.0837 | [+0.0630, +0.1155] |
-| 名义半空间 KRAKEN | 0.2437 | +0.0764 | [+0.0627, +0.0929] |
+| 声源 | 频点 | 校准窗 | 早段留出窗 | 晚段留出窗 | >5.3 km 留出窗 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| S5 J-15 deep | 13 | 14 | 17 | 16 | 17 |
+| S5 J-13 shallow | 9 | 14 | 22 | 17 | 22 |
 
-本文多模配置在 S5 的联合留出相干度为 **0.3201**，相对单参考波数 CSDM 配置提升 **+0.0837**，相对名义半空间参考提升 **+0.0764**。这些差值衡量 S5 上两套完整配置的阵列响应预测表现。逐窗逐频分数和对照区间随结果提供。
+### 5.2 全部实测结果
 
-### 5.3 复现与证据索引
+联合留出使用 7 个留出阵元与全部留出航段。时间留出使用校准阵元与留出航段。阵元留出使用留出阵元与校准时间窗。早段、晚段和远距列是联合留出的子集。所有相干度均对相应窗口及标称频点取平均。
 
-在仓库根目录顺序执行 notebook。将 S5 VLA 原始波形 `J1312315.vla.21els.sio.gz` 放入 `data/swellex96/`，使用 `KRAKEN_EXE` 指定 KRAKEN 可执行文件。仓库已提供该实验用到的 S5 CTD、VLA 阵元位置和拖船距离表。
+| 声源 | 方法 | 联合留出 | 时间留出 | 阵元留出 | 早段联合 | 晚段联合 | >5.3 km 联合 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| S5 J-15 deep | MM-CSDM-PINN | 0.3201 | 0.2870 | 0.4793 | 0.2505 | 0.3941 | 0.2505 |
+| S5 J-15 deep | OceanPINN (magnitude) | 0.1771 | 0.1512 | 0.1928 | 0.1569 | 0.1984 | 0.1569 |
+| S5 J-15 deep | PreT-OceanPINN (magnitude) | 0.2036 | 0.1775 | 0.2504 | 0.2100 | 0.1969 | 0.2100 |
+| S5 J-15 deep | OceanPINN + CSDM | 0.2748 | 0.2392 | 0.5413 | 0.2218 | 0.3311 | 0.2218 |
+| S5 J-15 deep | PreT-OceanPINN + CSDM | 0.2486 | 0.2066 | 0.6571 | 0.1822 | 0.3190 | 0.1822 |
+| S5 J-15 deep | Adaptive PINN + CSDM | 0.2785 | 0.2422 | 0.5235 | 0.2316 | 0.3283 | 0.2316 |
+| S5 J-13 shallow | MM-CSDM-PINN | 0.2760 | 0.2269 | 0.4386 | 0.2491 | 0.3109 | 0.2491 |
+| S5 J-13 shallow | OceanPINN (magnitude) | 0.0956 | 0.0393 | 0.0913 | 0.1044 | 0.0843 | 0.1044 |
+| S5 J-13 shallow | PreT-OceanPINN (magnitude) | 0.0972 | 0.0449 | 0.0957 | 0.1052 | 0.0869 | 0.1052 |
+| S5 J-13 shallow | OceanPINN + CSDM | 0.2093 | 0.1688 | 0.3678 | 0.1394 | 0.2998 | 0.1394 |
+| S5 J-13 shallow | PreT-OceanPINN + CSDM | 0.2128 | 0.1865 | 0.3513 | 0.1474 | 0.2975 | 0.1474 |
+| S5 J-13 shallow | Adaptive PINN + CSDM | 0.2192 | 0.1688 | 0.3491 | 0.1608 | 0.2949 | 0.1608 |
 
-[执行后的 notebook](03_seatrial_swellex96.ipynb) · [精简结果 ZIP](03_seatrial_swellex96_results.zip) · [联合留出图](results/03_seatrial/figures/fig1_s5_vla_joint_holdout.png) · [指标表](results/03_seatrial/metrics/seatrial1b_s5_vla_hydrophone_extrapolation.csv) · [配对区间](results/03_seatrial/metrics/seatrial1b_s5_vla_paired_block_deltas.csv) · [逐窗逐频分数](results/03_seatrial/metrics/seatrial1b_s5_vla_test_window_tone_scores.csv) · [切分与配置](results/03_seatrial/metrics/summary_report.json)
+| 声源 | 文献对照 | MM 减对照 | 95% 配对分块区间 |
+| --- | --- | ---: | ---: |
+| S5 J-15 deep | OceanPINN (magnitude) | +0.1431 | [+0.1255, +0.1672] |
+| S5 J-15 deep | PreT-OceanPINN (magnitude) | +0.1165 | [+0.0886, +0.1499] |
+| S5 J-15 deep | OceanPINN + CSDM | +0.0453 | [+0.0235, +0.0732] |
+| S5 J-15 deep | PreT-OceanPINN + CSDM | +0.0716 | [+0.0441, +0.1037] |
+| S5 J-15 deep | Adaptive PINN + CSDM | +0.0416 | [+0.0231, +0.0670] |
+| S5 J-13 shallow | OceanPINN (magnitude) | +0.1804 | [+0.1509, +0.2147] |
+| S5 J-13 shallow | PreT-OceanPINN (magnitude) | +0.1788 | [+0.1500, +0.2113] |
+| S5 J-13 shallow | OceanPINN + CSDM | +0.0667 | [+0.0298, +0.1076] |
+| S5 J-13 shallow | PreT-OceanPINN + CSDM | +0.0632 | [+0.0365, +0.0918] |
+| S5 J-13 shallow | Adaptive PINN + CSDM | +0.0568 | [+0.0241, +0.0962] |
 
-本节是广泛海试分析完成后的聚焦复现。完整版本的范围和补充结果见 [海试局限与补充结果](LIMITATIONS.md)。
+- S5 J-15 deep 的联合相干度为 **0.3201**，高于最高文献对照 **Adaptive PINN + CSDM（0.2785）**。本文减该对照为 **+0.0416**，95% 配对分块区间 **[+0.0231, +0.0670]**。五条文献对照中有 **5 条**的差值区间下界高于零。
+- S5 J-13 shallow 的联合相干度为 **0.2760**，高于最高文献对照 **Adaptive PINN + CSDM（0.2192）**。本文减该对照为 **+0.0568**，95% 配对分块区间 **[+0.0241, +0.0962]**。五条文献对照中有 **5 条**的差值区间下界高于零。
+
+仅留出阵元、仍在校准时间窗评分时，深源的 PreT‑OceanPINN + CSDM 相干度为 **0.6571**，高于本文配置的 **0.4793**。这是与联合留出不同的测试条件。
+
+这里的区间衡量同一事件内的配对窗口差异。两套音调来源、校准和适配配置均在表中列出，结论适用于给定距离下的 S5 VLA 响应预测。此前的经典物理基线、事件内跟踪、TLA 阵倾与 S59 干扰仍可查阅带结果的旧提交。 [历史完整实验](https://github.com/LiangZhao13/PINN/tree/679f3299f2e3f6bd32c9bb2e27c1c397109b6001/results/03_seatrial)
+
+### 5.3 复现与交付
+
+将 `J1312315.vla.21els.sio.gz` 放入 `data/swellex96/`，将 `KRAKEN_EXE` 指向可执行文件，并在仓库根目录顺序运行 Stage 3 notebook。
+
+[Notebook](03_seatrial_swellex96.ipynb) · [结果 ZIP](03_seatrial_swellex96_results.zip) · [对比图](results/03_seatrial/figures/fig1_s5_literature_pinn_benchmark.png) · [汇总指标](results/03_seatrial/metrics/s5_literature_benchmark.csv) · [全部配对区间](results/03_seatrial/metrics/s5_literature_paired_deltas.csv) · [逐窗逐频](results/03_seatrial/metrics/s5_literature_window_tone_scores.csv) · [切分与运行参数](results/03_seatrial/metrics/summary_report.json)
