@@ -23,11 +23,11 @@
     "true_tilt_deg": 43.5,
     "true_heading_deg": -68.0,
     "heading_convention": "Signed degrees clockwise from north, from first to last retained element.",
-    "inv_tilt_deep_deg": 44.6688,
-    "inv_tilt_shal_deg": 45.7625
+    "inv_tilt_deep_deg": 44.654,
+    "inv_tilt_shal_deg": 45.9641
   },
   "evaluation_protocol": {
-    "s5_vla_sparse_calibration": "GPS ranges are used for calibration and for scoring CSDM predictions at observed ranges.",
+    "s5_vla_sparse_calibration": "GPS ranges are supplied as input coordinates. Calibrate on 14 CW windows during minutes 23\u201356 and score on disjoint segments below minute 22 and at or after minute 57. The 14 fit channels and 7 held-out channels are split before FFT, tone selection and covariance denoising. All fitted methods see the same acoustic calibration data.",
     "s5_blind_tracking": "GPS ranges are used for scoring. In-situ coherence is evaluated on event data used in fitting.",
     "tla_oracle": "The reference uses surveyed geometry and GPS-derived radial projection. Viterbi is an offline track metric.",
     "s59_mixtures": "Set 1 tone CSDMs are combined with measured off-tone CSDMs at controlled trace ratios.",
@@ -44,102 +44,186 @@
     ],
     "csvs": [
       "seatrial1b_s5_vla_hydrophone_extrapolation.csv",
+      "seatrial1b_s5_vla_paired_block_deltas.csv",
       "seatrial1_s5_vla_tracking_and_coherence.csv",
       "seatrial2_s5_tla_tilt_selfcal.csv",
       "seatrial3_s59_interference_localization.csv",
-      "seatrial_cross_event_geoacoustic_summary.csv"
+      "seatrial_cross_event_geoacoustic_summary.csv",
+      "seatrial1b_s5_vla_test_window_tone_scores.csv"
     ]
   },
   "s3_1a_vla_sparse_cal_extrapolation": [
     {
       "Method": "Nominal Halfspace (Chart Bathy)",
-      "Cal_CSDM_Coh": 0.2284,
-      "HeldOut_Win_Coh": 0.195,
-      "LongRange_5p3_8p6km_Coh": 0.1147,
-      "HeldOut_7Hyd_Coh": 0.2755,
-      "HeldOut_WinAnd7Hyd_Coh": 0.2693,
-      "HeldOut_7Hyd_Low_49_94Hz": 0.3176,
-      "HeldOut_7Hyd_Mid_112_201Hz": 0.2699,
-      "HeldOut_7Hyd_High_235_388Hz": 0.2404,
-      "Params": 1,
-      "Time_s": 0.5,
-      "PerFreq_HeldHyd": "[0.341, 0.3127, 0.2988, 0.318, 0.3363, 0.2454, 0.2814, 0.2394, 0.2471, 0.2481, 0.2033, 0.2265, 0.2836]",
-      "PerFreq_HeldWin": "[0.3571, 0.3007, 0.2588, 0.2454, 0.2277, 0.1684, 0.1961, 0.1606, 0.1455, 0.1318, 0.1047, 0.1079, 0.1299]"
+      "Cal_CSDM_Coh": 0.2339,
+      "HeldOut_Win_Coh": 0.1901,
+      "LongRange_5p3_8p6km_Coh": 0.1749,
+      "HeldOut_7Hyd_Coh": 0.2875,
+      "HeldOut_WinAnd7Hyd_Coh": 0.2437,
+      "HeldOut_7Hyd_Low_49_94Hz": 0.3275,
+      "HeldOut_7Hyd_Mid_112_201Hz": 0.2224,
+      "HeldOut_7Hyd_High_235_388Hz": 0.1866,
+      "Params": 0,
+      "Time_s": 0.0,
+      "PerFreq_HeldHyd": "[0.3760596431411607, 0.3226277261301144, 0.31907605577566356, 0.2920917815632403, 0.2959023203222195, 0.19619795017020322, 0.24573337474036563, 0.21082206150393548, 0.16328297105451728, 0.18862931351487444, 0.14333976050076708, 0.15766579549318574, 0.2568082756298796]",
+      "PerFreq_HeldWin": "[0.38802910611955843, 0.31271577689703983, 0.26912155751345596, 0.25160815515362156, 0.19605095665508157, 0.1803702758584383, 0.17420876715015837, 0.15144261091135866, 0.11549796103463393, 0.10115584533192748, 0.07351389765878816, 0.12718239135684242, 0.12982578036318637]",
+      "Fit_Details": "{}"
     },
     {
       "Method": "Broadband Passive MFI (KRAKEN)",
-      "Cal_CSDM_Coh": 0.4244,
-      "HeldOut_Win_Coh": 0.3538,
-      "LongRange_5p3_8p6km_Coh": 0.2327,
-      "HeldOut_7Hyd_Coh": 0.4088,
-      "HeldOut_WinAnd7Hyd_Coh": 0.3966,
-      "HeldOut_7Hyd_Low_49_94Hz": 0.5225,
-      "HeldOut_7Hyd_Mid_112_201Hz": 0.3893,
-      "HeldOut_7Hyd_High_235_388Hz": 0.3195,
-      "Params": 4,
-      "Time_s": 19.0158,
-      "PerFreq_HeldHyd": "[0.5701, 0.5583, 0.4828, 0.4786, 0.4672, 0.3851, 0.39, 0.3651, 0.3393, 0.346, 0.333, 0.2964, 0.3026]",
-      "PerFreq_HeldWin": "[0.5674, 0.5478, 0.467, 0.4487, 0.449, 0.3365, 0.3411, 0.3237, 0.282, 0.2529, 0.213, 0.1871, 0.1836]"
+      "Cal_CSDM_Coh": 0.4197,
+      "HeldOut_Win_Coh": 0.2807,
+      "LongRange_5p3_8p6km_Coh": 0.2267,
+      "HeldOut_7Hyd_Coh": 0.4408,
+      "HeldOut_WinAnd7Hyd_Coh": 0.3142,
+      "HeldOut_7Hyd_Low_49_94Hz": 0.4939,
+      "HeldOut_7Hyd_Mid_112_201Hz": 0.2637,
+      "HeldOut_7Hyd_High_235_388Hz": 0.1975,
+      "Params": 5,
+      "Time_s": 38.3797,
+      "PerFreq_HeldHyd": "[0.6408761625428491, 0.5277883899769744, 0.42651469145051935, 0.38038675304517255, 0.31561127080963264, 0.2708856262047716, 0.2728841950620563, 0.25283021783912396, 0.206183918809861, 0.18677298739773604, 0.15586736970879753, 0.17775329765768694, 0.2697230623220677]",
+      "PerFreq_HeldWin": "[0.6398772329894343, 0.5244569062886315, 0.41664900400498234, 0.3605027392451774, 0.28682752485806196, 0.2533904740239703, 0.2637950334221444, 0.22729495343946526, 0.14633640610280815, 0.13464260874985734, 0.10684365523188342, 0.12608897184706389, 0.16266114194213804]",
+      "Fit_Details": "{\"objective\": 0.5455368581778544, \"evaluations\": 195, \"converged\": false, \"fit_parameters\": [1617.3847958415522, 2.313228644315734, 0.48987537600548553, 57.46753024692969, -0.4401839528233542]}"
+    },
+    {
+      "Method": "Two-Layer Broadband MFI (KRAKEN)",
+      "Cal_CSDM_Coh": 0.4472,
+      "HeldOut_Win_Coh": 0.2797,
+      "LongRange_5p3_8p6km_Coh": 0.2257,
+      "HeldOut_7Hyd_Coh": 0.4643,
+      "HeldOut_WinAnd7Hyd_Coh": 0.3088,
+      "HeldOut_7Hyd_Low_49_94Hz": 0.4816,
+      "HeldOut_7Hyd_Mid_112_201Hz": 0.2446,
+      "HeldOut_7Hyd_High_235_388Hz": 0.2162,
+      "Params": 9,
+      "Time_s": 75.7598,
+      "PerFreq_HeldHyd": "[0.591671023798602, 0.5286926470960367, 0.4179052079625667, 0.3879787428555176, 0.3255998255864165, 0.24159193343923738, 0.2521823522126951, 0.21612098168008473, 0.18758682402631172, 0.19186352117638983, 0.16140954455254275, 0.20879188989171923, 0.3025600574579653]",
+      "PerFreq_HeldWin": "[0.5928018329281415, 0.5277793399329443, 0.41830543751096083, 0.3817644451594724, 0.29862935944776503, 0.24254662140485325, 0.24231087917766644, 0.2049925527437311, 0.13718281348018774, 0.12465310220778053, 0.11256694451961258, 0.1534020326597748, 0.19912482319688282]",
+      "Fit_Details": "{\"objective\": 0.5210431681886131, \"evaluations\": 351, \"converged\": false, \"fit_parameters\": [69.38917073425793, 1608.3283260923715, 1.5595282243833677, 0.5195230091460784, 2635.4181529846223, 2.034855384546713, 0.1092667112970315, 56.23844370953381, -0.641023601860255]}"
     },
     {
       "Method": "Single-k0 CSDM-PINN (SIREN 900)",
-      "Cal_CSDM_Coh": 0.9901,
-      "HeldOut_Win_Coh": 0.2197,
-      "LongRange_5p3_8p6km_Coh": 0.1997,
-      "HeldOut_7Hyd_Coh": 0.3673,
-      "HeldOut_WinAnd7Hyd_Coh": 0.2543,
-      "HeldOut_7Hyd_Low_49_94Hz": 0.4682,
-      "HeldOut_7Hyd_Mid_112_201Hz": 0.3776,
-      "HeldOut_7Hyd_High_235_388Hz": 0.2536,
+      "Cal_CSDM_Coh": 0.9963,
+      "HeldOut_Win_Coh": 0.204,
+      "LongRange_5p3_8p6km_Coh": 0.225,
+      "HeldOut_7Hyd_Coh": 0.8163,
+      "HeldOut_WinAnd7Hyd_Coh": 0.2364,
+      "HeldOut_7Hyd_Low_49_94Hz": 0.2992,
+      "HeldOut_7Hyd_Mid_112_201Hz": 0.2238,
+      "HeldOut_7Hyd_High_235_388Hz": 0.1894,
       "Params": 166426,
-      "Time_s": 41.6031,
-      "PerFreq_HeldHyd": "[0.4574, 0.5089, 0.454, 0.4526, 0.3784, 0.3832, 0.3951, 0.3657, 0.3655, 0.2969, 0.247, 0.2626, 0.2081]",
-      "PerFreq_HeldWin": "[0.3237, 0.397, 0.3341, 0.2906, 0.2396, 0.202, 0.2248, 0.2047, 0.1845, 0.1365, 0.1166, 0.0895, 0.1124]"
+      "Time_s": 27.8505,
+      "PerFreq_HeldHyd": "[0.34539520159991655, 0.32556905093483124, 0.2916323750215979, 0.23400398056026372, 0.26283031037715904, 0.23889531369834135, 0.22254941217405538, 0.20449719716822293, 0.19045089334120502, 0.19391935534600332, 0.1654516042969239, 0.17318976831942343, 0.22516337972367825]",
+      "PerFreq_HeldWin": "[0.3493005871940061, 0.32690569434197675, 0.2924451937031931, 0.23407748245918872, 0.24364324674985455, 0.21329508921512016, 0.1891659010865396, 0.15987876028992407, 0.15792644342485276, 0.11615341458414132, 0.10917435906939774, 0.09729903725970634, 0.16294160237607708]",
+      "Fit_Details": "{}"
     },
     {
       "Method": "MM-CSDM-PINN (Fixed Vertical)",
-      "Cal_CSDM_Coh": 0.5169,
-      "HeldOut_Win_Coh": 0.374,
-      "LongRange_5p3_8p6km_Coh": 0.2283,
-      "HeldOut_7Hyd_Coh": 0.4403,
-      "HeldOut_WinAnd7Hyd_Coh": 0.4112,
-      "HeldOut_7Hyd_Low_49_94Hz": 0.5724,
-      "HeldOut_7Hyd_Mid_112_201Hz": 0.4311,
-      "HeldOut_7Hyd_High_235_388Hz": 0.3197,
-      "Params": 5213,
-      "Time_s": 57.9089,
-      "PerFreq_HeldHyd": "[0.6109, 0.6147, 0.5284, 0.5355, 0.5315, 0.4312, 0.4435, 0.3877, 0.3617, 0.3543, 0.2975, 0.2782, 0.3487]",
-      "PerFreq_HeldWin": "[0.6143, 0.5849, 0.49, 0.4951, 0.4738, 0.3833, 0.3871, 0.3312, 0.284, 0.2478, 0.1988, 0.1808, 0.191]"
+      "Cal_CSDM_Coh": 0.574,
+      "HeldOut_Win_Coh": 0.2774,
+      "LongRange_5p3_8p6km_Coh": 0.2398,
+      "HeldOut_7Hyd_Coh": 0.4622,
+      "HeldOut_WinAnd7Hyd_Coh": 0.3149,
+      "HeldOut_7Hyd_Low_49_94Hz": 0.4779,
+      "HeldOut_7Hyd_Mid_112_201Hz": 0.2715,
+      "HeldOut_7Hyd_High_235_388Hz": 0.2061,
+      "Params": 5200,
+      "Time_s": 24.025,
+      "PerFreq_HeldHyd": "[0.5201669905896459, 0.5609856697409908, 0.4094814630549846, 0.4209115631271873, 0.36848217609291833, 0.2775449162266109, 0.2761775417019009, 0.2529149205711973, 0.18241922694818566, 0.18465855366210054, 0.1843783955430619, 0.17347653167696303, 0.2817136656146272]",
+      "PerFreq_HeldWin": "[0.5176515122837452, 0.5618023624156362, 0.39774155423741, 0.4063213582270874, 0.3256169984060629, 0.29089913658521455, 0.23025019260965343, 0.2365208929903324, 0.1497456481169434, 0.15268310385742723, 0.09786069719574318, 0.10169903459172655, 0.13783567063887442]",
+      "Fit_Details": "{\"tilt_deg\": 0.0, \"source_depth_m\": 57.801804229054376, \"d1_m\": 28.4603, \"c1_mps\": 1893.8842, \"rho1_gcc\": 1.7943, \"alpha1_dBkmHz\": 0.2443, \"c2_mps\": 1978.3487, \"rho2_gcc\": 1.7654, \"alpha2_dBkmHz\": 0.1795}"
     },
     {
       "Method": "MM-CSDM-PINN + Diff-Tilt SelfCal",
-      "Cal_CSDM_Coh": 0.5257,
-      "HeldOut_Win_Coh": 0.3837,
-      "LongRange_5p3_8p6km_Coh": 0.2258,
-      "HeldOut_7Hyd_Coh": 0.4322,
-      "HeldOut_WinAnd7Hyd_Coh": 0.4161,
-      "HeldOut_7Hyd_Low_49_94Hz": 0.5746,
-      "HeldOut_7Hyd_Mid_112_201Hz": 0.4311,
-      "HeldOut_7Hyd_High_235_388Hz": 0.2911,
-      "Params": 5213,
-      "Time_s": 66.1736,
-      "PerFreq_HeldHyd": "[0.6118, 0.6137, 0.5358, 0.5371, 0.5461, 0.4343, 0.4502, 0.3779, 0.3471, 0.3494, 0.2726, 0.2423, 0.3002]",
-      "PerFreq_HeldWin": "[0.6147, 0.5852, 0.4966, 0.5053, 0.4847, 0.3394, 0.3762, 0.3522, 0.3035, 0.2795, 0.2361, 0.2039, 0.2112]"
+      "Cal_CSDM_Coh": 0.5898,
+      "HeldOut_Win_Coh": 0.287,
+      "LongRange_5p3_8p6km_Coh": 0.2505,
+      "HeldOut_7Hyd_Coh": 0.4793,
+      "HeldOut_WinAnd7Hyd_Coh": 0.3201,
+      "HeldOut_7Hyd_Low_49_94Hz": 0.4792,
+      "HeldOut_7Hyd_Mid_112_201Hz": 0.272,
+      "HeldOut_7Hyd_High_235_388Hz": 0.2212,
+      "Params": 5201,
+      "Time_s": 28.0813,
+      "PerFreq_HeldHyd": "[0.5161815236706094, 0.5546721096706577, 0.4167627086796945, 0.4291327956923253, 0.37690749977713517, 0.2623297653854602, 0.2519474285314321, 0.2767022999244671, 0.1923588090788323, 0.2154434449342737, 0.21296570704083542, 0.1691864762445864, 0.28711766143823797]",
+      "PerFreq_HeldWin": "[0.5138075082884938, 0.5556868703608108, 0.4044191253003193, 0.41686076236190456, 0.3330026459544821, 0.2533796950163843, 0.21916620814297927, 0.2514605790030556, 0.16670473620948328, 0.1800205786331139, 0.12877613234458155, 0.14293663857632957, 0.1642702185562034]",
+      "Fit_Details": "{\"tilt_deg\": -0.5775974699105085, \"source_depth_m\": 57.986155504429725, \"d1_m\": 28.1697, \"c1_mps\": 1896.7517, \"rho1_gcc\": 1.7462, \"alpha1_dBkmHz\": 0.2438, \"c2_mps\": 1975.0291, \"rho2_gcc\": 1.7685, \"alpha2_dBkmHz\": 0.1781}"
+    },
+    {
+      "Method": "Smooth Modal Correction + SelfCal",
+      "Cal_CSDM_Coh": 0.4934,
+      "HeldOut_Win_Coh": 0.3065,
+      "LongRange_5p3_8p6km_Coh": 0.2535,
+      "HeldOut_7Hyd_Coh": 0.4829,
+      "HeldOut_WinAnd7Hyd_Coh": 0.3369,
+      "HeldOut_7Hyd_Low_49_94Hz": 0.5141,
+      "HeldOut_7Hyd_Mid_112_201Hz": 0.2883,
+      "HeldOut_7Hyd_High_235_388Hz": 0.2204,
+      "Params": 1729,
+      "Time_s": 27.1374,
+      "PerFreq_HeldHyd": "[0.6101662023818912, 0.5533850923948795, 0.4590859264187008, 0.4335852653338256, 0.3944910417332985, 0.26729282430382345, 0.30874610543092945, 0.2560362049056235, 0.21479724689038426, 0.23010417916215437, 0.19844809527324428, 0.18793653718429998, 0.26498634807533]",
+      "PerFreq_HeldWin": "[0.6130023512617901, 0.5537176702840492, 0.4483964161845574, 0.4271195160269198, 0.3431099020164412, 0.2808251422832525, 0.2758104878826433, 0.2429380615058774, 0.17770244037573085, 0.15492034189961051, 0.1187116616739707, 0.1587194985711541, 0.1898412956575903]",
+      "Fit_Details": "{\"tilt_deg\": -0.4303427383084136, \"source_depth_m\": 57.77304359871225, \"d1_m\": 24.6735, \"c1_mps\": 1890.4851, \"rho1_gcc\": 1.8257, \"alpha1_dBkmHz\": 0.2465, \"c2_mps\": 1889.7667, \"rho2_gcc\": 1.8314, \"alpha2_dBkmHz\": 0.1587}"
     },
     {
       "Method": "Bachman 3-Layer KRAKEN (Ref)",
-      "Cal_CSDM_Coh": 0.357,
-      "HeldOut_Win_Coh": 0.2977,
-      "LongRange_5p3_8p6km_Coh": 0.1836,
-      "HeldOut_7Hyd_Coh": 0.3577,
-      "HeldOut_WinAnd7Hyd_Coh": 0.344,
-      "HeldOut_7Hyd_Low_49_94Hz": 0.4818,
-      "HeldOut_7Hyd_Mid_112_201Hz": 0.3413,
-      "HeldOut_7Hyd_High_235_388Hz": 0.2542,
-      "Params": 12,
-      "Time_s": 1.0,
-      "PerFreq_HeldHyd": "[0.5269, 0.5163, 0.4432, 0.4407, 0.3967, 0.3411, 0.3413, 0.3222, 0.305, 0.2832, 0.2298, 0.2251, 0.2785]",
-      "PerFreq_HeldWin": "[0.5198, 0.4877, 0.4052, 0.3776, 0.3617, 0.2873, 0.2866, 0.279, 0.2233, 0.1947, 0.161, 0.1377, 0.1487]"
+      "Cal_CSDM_Coh": 0.378,
+      "HeldOut_Win_Coh": 0.2661,
+      "LongRange_5p3_8p6km_Coh": 0.2149,
+      "HeldOut_7Hyd_Coh": 0.4035,
+      "HeldOut_WinAnd7Hyd_Coh": 0.3035,
+      "HeldOut_7Hyd_Low_49_94Hz": 0.4629,
+      "HeldOut_7Hyd_Mid_112_201Hz": 0.2649,
+      "HeldOut_7Hyd_High_235_388Hz": 0.1926,
+      "Params": 0,
+      "Time_s": 0.0,
+      "PerFreq_HeldHyd": "[0.5638628536805663, 0.49456597090449056, 0.4106003217679417, 0.38242323885002794, 0.3065234954818452, 0.25939522442387986, 0.2717337504131743, 0.26645572564902587, 0.22023331346832045, 0.1858203832772938, 0.1595620562659057, 0.15509805354003403, 0.26979116871767717]",
+      "PerFreq_HeldWin": "[0.5614636664709303, 0.48740767786940875, 0.38684996089346607, 0.33299750193443217, 0.3120381591820642, 0.25545644736942297, 0.26006328405653767, 0.24535333682141222, 0.1587060331187234, 0.12394272264520136, 0.10498428859863614, 0.11076996770342802, 0.1190546699340167]",
+      "Fit_Details": "{}"
+    }
+  ],
+  "s3_1a_paired_deltas": [
+    {
+      "Baseline": "Nominal Halfspace (Chart Bathy)",
+      "MM_Minus_Baseline": 0.0764,
+      "Paired_Block_CI95_Low": 0.0627,
+      "Paired_Block_CI95_High": 0.0929
+    },
+    {
+      "Baseline": "Broadband Passive MFI (KRAKEN)",
+      "MM_Minus_Baseline": 0.006,
+      "Paired_Block_CI95_Low": -0.0246,
+      "Paired_Block_CI95_High": 0.0386
+    },
+    {
+      "Baseline": "Two-Layer Broadband MFI (KRAKEN)",
+      "MM_Minus_Baseline": 0.0114,
+      "Paired_Block_CI95_Low": -0.0111,
+      "Paired_Block_CI95_High": 0.0347
+    },
+    {
+      "Baseline": "Single-k0 CSDM-PINN (SIREN 900)",
+      "MM_Minus_Baseline": 0.0837,
+      "Paired_Block_CI95_Low": 0.063,
+      "Paired_Block_CI95_High": 0.1155
+    },
+    {
+      "Baseline": "MM-CSDM-PINN (Fixed Vertical)",
+      "MM_Minus_Baseline": 0.0053,
+      "Paired_Block_CI95_Low": -0.0114,
+      "Paired_Block_CI95_High": 0.0211
+    },
+    {
+      "Baseline": "Smooth Modal Correction + SelfCal",
+      "MM_Minus_Baseline": -0.0167,
+      "Paired_Block_CI95_Low": -0.0394,
+      "Paired_Block_CI95_High": 0.0061
+    },
+    {
+      "Baseline": "Bachman 3-Layer KRAKEN (Ref)",
+      "MM_Minus_Baseline": 0.0166,
+      "Paired_Block_CI95_Low": -0.0167,
+      "Paired_Block_CI95_High": 0.0503
     }
   ],
   "s3_1b_vla_blind_tracking": [
@@ -197,7 +281,7 @@
       "Est_Depth_Med_m": 60.0,
       "PSR_dB": 5.1135,
       "InSitu_CSDM_Coh": 0.5263,
-      "Train_Time_s": 22.1806
+      "Train_Time_s": 10.53
     },
     {
       "Source": "S5_VLA_Deep_J15",
@@ -211,7 +295,7 @@
       "Est_Depth_Med_m": 60.0,
       "PSR_dB": 6.1977,
       "InSitu_CSDM_Coh": 0.6433,
-      "Train_Time_s": 130.9219
+      "Train_Time_s": 46.2227
     },
     {
       "Source": "S5_VLA_Shallow_J13",
@@ -267,21 +351,21 @@
       "Est_Depth_Med_m": 6.0,
       "PSR_dB": 7.9789,
       "InSitu_CSDM_Coh": 0.4954,
-      "Train_Time_s": 22.1806
+      "Train_Time_s": 10.53
     },
     {
       "Source": "S5_VLA_Shallow_J13",
       "Method": "MM-CSDM-PINN + Diff-Tilt SelfCal",
-      "GPS_Range_RMSE_m": 347.4963,
-      "Layback_RMSE_m": 347.4963,
+      "GPS_Range_RMSE_m": 348.5331,
+      "Layback_RMSE_m": 348.5331,
       "Best_Layback_m": 0.0,
       "Median_Abs_Err_m": 152.0004,
       "Lock_250m_pct": 70.2703,
       "Lock_400m_pct": 77.027,
       "Est_Depth_Med_m": 10.0,
-      "PSR_dB": 8.1466,
-      "InSitu_CSDM_Coh": 0.6925,
-      "Train_Time_s": 119.1271
+      "PSR_dB": 8.1457,
+      "InSitu_CSDM_Coh": 0.6931,
+      "Train_Time_s": 42.7704
     }
   ],
   "s3_2_tla_tilt_selfcal": [
@@ -337,43 +421,43 @@
       "Est_Tilt_deg": 0.0,
       "Tilt_Abs_Err_deg": 43.4999,
       "Gamma_RMSE": 0.3458,
-      "Train_Time_s": 24.519
+      "Train_Time_s": 12.2669
     },
     {
       "Source": "S5_TLA_Deep_J15",
       "Method": "MM-CSDM-PINN (Vert Assumed, No TiltCal)",
-      "GPS_Range_RMSE_m": 4236.1691,
-      "Layback_RMSE_m": 4199.0067,
+      "GPS_Range_RMSE_m": 4213.3895,
+      "Layback_RMSE_m": 4180.7629,
       "Best_Layback_m": 140.0,
-      "Viterbi_Track_RMSE_m": 4902.5316,
-      "Median_Abs_Err_m": 3835.6174,
-      "Lock_250m_pct": 7.4627,
-      "Lock_400m_pct": 19.403,
+      "Viterbi_Track_RMSE_m": 4876.9802,
+      "Median_Abs_Err_m": 3495.7724,
+      "Lock_250m_pct": 13.4328,
+      "Lock_400m_pct": 14.9254,
       "Est_Depth_Med_m": 32.0,
-      "PSR_dB": 4.1777,
-      "InSitu_CSDM_Coh": 0.2157,
+      "PSR_dB": 4.1638,
+      "InSitu_CSDM_Coh": 0.2132,
       "Est_Tilt_deg": 0.0,
       "Tilt_Abs_Err_deg": 43.4999,
       "Gamma_RMSE": 0.3458,
-      "Train_Time_s": 130.4316
+      "Train_Time_s": 33.603
     },
     {
       "Source": "S5_TLA_Deep_J15",
       "Method": "MM-CSDM-PINN + Diff-Tilt SelfCal (Blind)",
-      "GPS_Range_RMSE_m": 1194.0154,
-      "Layback_RMSE_m": 1194.0154,
+      "GPS_Range_RMSE_m": 985.1679,
+      "Layback_RMSE_m": 985.1679,
       "Best_Layback_m": 0.0,
-      "Viterbi_Track_RMSE_m": 297.9122,
+      "Viterbi_Track_RMSE_m": 295.162,
       "Median_Abs_Err_m": 175.6971,
       "Lock_250m_pct": 70.1493,
       "Lock_400m_pct": 77.6119,
       "Est_Depth_Med_m": 60.0,
-      "PSR_dB": 4.7151,
+      "PSR_dB": 4.7176,
       "InSitu_CSDM_Coh": 0.501,
-      "Est_Tilt_deg": 44.6688,
-      "Tilt_Abs_Err_deg": 1.1689,
+      "Est_Tilt_deg": 44.654,
+      "Tilt_Abs_Err_deg": 1.1541,
       "Gamma_RMSE": 0.0345,
-      "Train_Time_s": 126.7214
+      "Train_Time_s": 50.1698
     },
     {
       "Source": "S5_TLA_Deep_J15",
@@ -445,43 +529,43 @@
       "Est_Tilt_deg": 0.0,
       "Tilt_Abs_Err_deg": 43.4999,
       "Gamma_RMSE": 0.3434,
-      "Train_Time_s": 24.519
+      "Train_Time_s": 12.2669
     },
     {
       "Source": "S5_TLA_Shallow_J13",
       "Method": "MM-CSDM-PINN (Vert Assumed, No TiltCal)",
-      "GPS_Range_RMSE_m": 4174.4326,
-      "Layback_RMSE_m": 4174.4326,
+      "GPS_Range_RMSE_m": 4139.5728,
+      "Layback_RMSE_m": 4139.5728,
       "Best_Layback_m": 0.0,
       "Viterbi_Track_RMSE_m": 3850.5967,
-      "Median_Abs_Err_m": 2083.3866,
+      "Median_Abs_Err_m": 2070.5873,
       "Lock_250m_pct": 6.7568,
       "Lock_400m_pct": 12.1622,
       "Est_Depth_Med_m": 7.0,
-      "PSR_dB": 5.4765,
-      "InSitu_CSDM_Coh": 0.1849,
+      "PSR_dB": 5.4817,
+      "InSitu_CSDM_Coh": 0.1851,
       "Est_Tilt_deg": 0.0,
       "Tilt_Abs_Err_deg": 43.4999,
       "Gamma_RMSE": 0.3434,
-      "Train_Time_s": 81.5722
+      "Train_Time_s": 29.9176
     },
     {
       "Source": "S5_TLA_Shallow_J13",
       "Method": "MM-CSDM-PINN + Diff-Tilt SelfCal (Blind)",
-      "GPS_Range_RMSE_m": 1061.4783,
-      "Layback_RMSE_m": 1061.4783,
+      "GPS_Range_RMSE_m": 1077.6998,
+      "Layback_RMSE_m": 1077.6998,
       "Best_Layback_m": 0.0,
-      "Viterbi_Track_RMSE_m": 466.5114,
-      "Median_Abs_Err_m": 450.302,
+      "Viterbi_Track_RMSE_m": 454.6395,
+      "Median_Abs_Err_m": 432.4277,
       "Lock_250m_pct": 40.5405,
       "Lock_400m_pct": 48.6486,
       "Est_Depth_Med_m": 10.0,
-      "PSR_dB": 6.2261,
-      "InSitu_CSDM_Coh": 0.5773,
-      "Est_Tilt_deg": 45.7625,
-      "Tilt_Abs_Err_deg": 2.2626,
-      "Gamma_RMSE": 0.0344,
-      "Train_Time_s": 112.7409
+      "PSR_dB": 6.226,
+      "InSitu_CSDM_Coh": 0.5776,
+      "Est_Tilt_deg": 45.9641,
+      "Tilt_Abs_Err_deg": 2.4642,
+      "Gamma_RMSE": 0.0346,
+      "Train_Time_s": 42.5437
     },
     {
       "Source": "S5_TLA_Shallow_J13",
@@ -561,7 +645,7 @@
       "PSR_dB": 6.8076,
       "InSitu_CSDM_Coh": 0.6694,
       "Null_Gate_Triggers": 0,
-      "Train_Time_s": 86.1356
+      "Train_Time_s": 33.6061
     },
     {
       "Regime": "S59_Set1_158dB_Loop64m",
@@ -576,7 +660,7 @@
       "PSR_dB": 6.8076,
       "InSitu_CSDM_Coh": 0.6694,
       "Null_Gate_Triggers": 0,
-      "Train_Time_s": 132.6914
+      "Train_Time_s": 51.1498
     },
     {
       "Regime": "S59_Set2_132dB_QuietCPA",
@@ -626,17 +710,17 @@
     {
       "Regime": "S59_Set2_132dB_QuietCPA",
       "Method": "Single-Source MM-CSDM-PINN",
-      "GPS_Range_RMSE_m": 1769.8114,
-      "Layback_RMSE_m": 1769.8114,
+      "GPS_Range_RMSE_m": 1629.2419,
+      "Layback_RMSE_m": 1629.2419,
       "Best_Layback_m": 0.0,
-      "Median_Abs_Err_m": 1642.2766,
-      "Lock_250m_pct": 22.2222,
-      "Lock_400m_pct": 25.9259,
+      "Median_Abs_Err_m": 1637.2203,
+      "Lock_250m_pct": 25.9259,
+      "Lock_400m_pct": 29.6296,
       "Est_Depth_Med_m": 16.0,
-      "PSR_dB": 3.6372,
-      "InSitu_CSDM_Coh": 0.3848,
+      "PSR_dB": 3.638,
+      "InSitu_CSDM_Coh": 0.3852,
       "Null_Gate_Triggers": 0,
-      "Train_Time_s": 86.1356
+      "Train_Time_s": 33.6061
     },
     {
       "Regime": "S59_Set2_132dB_QuietCPA",
@@ -648,10 +732,10 @@
       "Lock_250m_pct": 37.037,
       "Lock_400m_pct": 48.1481,
       "Est_Depth_Med_m": 44.0,
-      "PSR_dB": 2.4781,
+      "PSR_dB": 2.4841,
       "InSitu_CSDM_Coh": 0.286,
       "Null_Gate_Triggers": 42,
-      "Train_Time_s": 141.2375
+      "Train_Time_s": 49.7568
     },
     {
       "Regime": "S59_RealShip_SIR_0dB",
@@ -701,17 +785,17 @@
     {
       "Regime": "S59_RealShip_SIR_0dB",
       "Method": "Single-Source MM-CSDM-PINN",
-      "GPS_Range_RMSE_m": 404.6243,
-      "Layback_RMSE_m": 341.1335,
+      "GPS_Range_RMSE_m": 408.7873,
+      "Layback_RMSE_m": 345.3918,
       "Best_Layback_m": 140.0,
-      "Median_Abs_Err_m": 204.9252,
-      "Lock_250m_pct": 54.6875,
+      "Median_Abs_Err_m": 205.0741,
+      "Lock_250m_pct": 57.8125,
       "Lock_400m_pct": 67.1875,
       "Est_Depth_Med_m": 72.0,
-      "PSR_dB": 4.1913,
-      "InSitu_CSDM_Coh": 0.5578,
+      "PSR_dB": 4.2651,
+      "InSitu_CSDM_Coh": 0.5745,
       "Null_Gate_Triggers": 0,
-      "Train_Time_s": 86.1356
+      "Train_Time_s": 33.6061
     },
     {
       "Regime": "S59_RealShip_SIR_0dB",
@@ -723,10 +807,10 @@
       "Lock_250m_pct": 54.6875,
       "Lock_400m_pct": 67.1875,
       "Est_Depth_Med_m": 72.0,
-      "PSR_dB": 4.3091,
-      "InSitu_CSDM_Coh": 0.6073,
+      "PSR_dB": 4.3088,
+      "InSitu_CSDM_Coh": 0.6072,
       "Null_Gate_Triggers": 0,
-      "Train_Time_s": 143.8525
+      "Train_Time_s": 51.0904
     },
     {
       "Regime": "S59_RealShip_SIR_-5dB",
@@ -776,17 +860,17 @@
     {
       "Regime": "S59_RealShip_SIR_-5dB",
       "Method": "Single-Source MM-CSDM-PINN",
-      "GPS_Range_RMSE_m": 1370.4331,
-      "Layback_RMSE_m": 1350.4486,
+      "GPS_Range_RMSE_m": 1430.8303,
+      "Layback_RMSE_m": 1413.4669,
       "Best_Layback_m": 140.0,
-      "Median_Abs_Err_m": 446.8148,
-      "Lock_250m_pct": 39.0625,
+      "Median_Abs_Err_m": 460.3663,
+      "Lock_250m_pct": 42.1875,
       "Lock_400m_pct": 48.4375,
       "Est_Depth_Med_m": 56.0,
-      "PSR_dB": 3.0563,
-      "InSitu_CSDM_Coh": 0.4533,
+      "PSR_dB": 3.1,
+      "InSitu_CSDM_Coh": 0.4622,
       "Null_Gate_Triggers": 0,
-      "Train_Time_s": 86.1356
+      "Train_Time_s": 33.6061
     },
     {
       "Regime": "S59_RealShip_SIR_-5dB",
@@ -799,9 +883,9 @@
       "Lock_400m_pct": 71.875,
       "Est_Depth_Med_m": 72.0,
       "PSR_dB": 2.3965,
-      "InSitu_CSDM_Coh": 0.4264,
+      "InSitu_CSDM_Coh": 0.4263,
       "Null_Gate_Triggers": 47,
-      "Train_Time_s": 143.8525
+      "Train_Time_s": 51.0904
     },
     {
       "Regime": "S59_RealShip_SIR_-10dB",
@@ -851,32 +935,32 @@
     {
       "Regime": "S59_RealShip_SIR_-10dB",
       "Method": "Single-Source MM-CSDM-PINN",
-      "GPS_Range_RMSE_m": 1888.2515,
-      "Layback_RMSE_m": 1888.2515,
+      "GPS_Range_RMSE_m": 1853.7443,
+      "Layback_RMSE_m": 1853.7443,
       "Best_Layback_m": 0.0,
-      "Median_Abs_Err_m": 1353.7231,
-      "Lock_250m_pct": 10.9375,
-      "Lock_400m_pct": 14.0625,
+      "Median_Abs_Err_m": 735.5948,
+      "Lock_250m_pct": 17.1875,
+      "Lock_400m_pct": 23.4375,
       "Est_Depth_Med_m": 16.0,
-      "PSR_dB": 3.1031,
-      "InSitu_CSDM_Coh": 0.4028,
+      "PSR_dB": 3.0961,
+      "InSitu_CSDM_Coh": 0.4065,
       "Null_Gate_Triggers": 0,
-      "Train_Time_s": 86.1356
+      "Train_Time_s": 33.6061
     },
     {
       "Regime": "S59_RealShip_SIR_-10dB",
       "Method": "Dual-Source MM-CSDM-PINN (Ours)",
-      "GPS_Range_RMSE_m": 1885.9811,
-      "Layback_RMSE_m": 1885.9811,
+      "GPS_Range_RMSE_m": 1888.7667,
+      "Layback_RMSE_m": 1888.7667,
       "Best_Layback_m": 0.0,
-      "Median_Abs_Err_m": 892.4263,
+      "Median_Abs_Err_m": 903.0121,
       "Lock_250m_pct": 20.3125,
       "Lock_400m_pct": 23.4375,
-      "Est_Depth_Med_m": 34.0,
-      "PSR_dB": 1.7657,
-      "InSitu_CSDM_Coh": 0.2988,
+      "Est_Depth_Med_m": 32.0,
+      "PSR_dB": 1.7659,
+      "InSitu_CSDM_Coh": 0.2989,
       "Null_Gate_Triggers": 64,
-      "Train_Time_s": 143.8525
+      "Train_Time_s": 51.0904
     }
   ],
   "s3_cross_event_geoacoustic_consistency": [
@@ -894,15 +978,15 @@
     },
     {
       "Dataset_Model": "S5 VLA Sparse-Cal (MM-CSDM-PINN)",
-      "d1_m": 25.6165,
-      "c1_mps": 1895.6174,
-      "rho1_gcc": 1.7616,
-      "alpha1_dBkmHz": 0.2467,
-      "c2_mps": 1969.8367,
-      "rho2_gcc": 1.7749,
-      "alpha2_dBkmHz": 0.1845,
-      "Crit_Angle_deg": 40.7179,
-      "Refl_Loss_RMSE_dB": 4.0304
+      "d1_m": 28.1697,
+      "c1_mps": 1896.7517,
+      "rho1_gcc": 1.7462,
+      "alpha1_dBkmHz": 0.2438,
+      "c2_mps": 1975.0291,
+      "rho2_gcc": 1.7685,
+      "alpha2_dBkmHz": 0.1781,
+      "Crit_Angle_deg": 40.8926,
+      "Refl_Loss_RMSE_dB": 4.0352
     },
     {
       "Dataset_Model": "S5 VLA Blind Deep (MM-CSDM-PINN)",
@@ -910,7 +994,7 @@
       "c1_mps": 1894.8401,
       "rho1_gcc": 1.7594,
       "alpha1_dBkmHz": 0.2451,
-      "c2_mps": 1972.6906,
+      "c2_mps": 1972.6904,
       "rho2_gcc": 1.7859,
       "alpha2_dBkmHz": 0.1839,
       "Crit_Angle_deg": 40.8141,
@@ -918,15 +1002,15 @@
     },
     {
       "Dataset_Model": "S5 TLA Blind Deep (MM-CSDM-PINN)",
-      "d1_m": 21.4823,
-      "c1_mps": 1894.9729,
-      "rho1_gcc": 1.7499,
+      "d1_m": 21.5647,
+      "c1_mps": 1894.9162,
+      "rho1_gcc": 1.7515,
       "alpha1_dBkmHz": 0.2393,
-      "c2_mps": 1948.3862,
-      "rho2_gcc": 1.7781,
-      "alpha2_dBkmHz": 0.1804,
-      "Crit_Angle_deg": 39.9794,
-      "Refl_Loss_RMSE_dB": 4.025
+      "c2_mps": 1947.905,
+      "rho2_gcc": 1.7764,
+      "alpha2_dBkmHz": 0.1802,
+      "Crit_Angle_deg": 39.9625,
+      "Refl_Loss_RMSE_dB": 4.0249
     },
     {
       "Dataset_Model": "S59 VLA Blind Set 1 (MM-CSDM-PINN)",
@@ -942,14 +1026,14 @@
     },
     {
       "Dataset_Model": "S59 VLA Blind SIR=-5dB (MM-CSDM-PINN)",
-      "d1_m": 26.7458,
-      "c1_mps": 1898.2689,
-      "rho1_gcc": 1.8442,
+      "d1_m": 26.7457,
+      "c1_mps": 1898.2512,
+      "rho1_gcc": 1.8447,
       "alpha1_dBkmHz": 0.2427,
-      "c2_mps": 1919.9116,
+      "c2_mps": 1919.8991,
       "rho2_gcc": 1.8006,
       "alpha2_dBkmHz": 0.1642,
-      "Crit_Angle_deg": 38.955,
+      "Crit_Angle_deg": 38.9545,
       "Refl_Loss_RMSE_dB": 4.0302
     },
     {
