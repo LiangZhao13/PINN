@@ -1,0 +1,15 @@
+# Large raw acoustic binaries, archives, and bulky raw DGPS logs
+data/swellex96/*.sio
+data/swellex96/*.sio.gz
+data/swellex96/*.tar
+data/swellex96/*.tar.gz
+data/swellex96/*.part
+data/swellex96/gps/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Python caches
+__pycache__/
+*.pyc
