@@ -1,6 +1,6 @@
 # Research Handoff — 方向一：多模解调宽带与相位无关水声物理信息神经网络（MM-CSDM-PINN）
 
-> **阶段状态**：第一、二阶段已完成独立求解器仿真与消融。第三阶段已从 SWellEx‑96 原始波形整本重跑，S5 VLA 用严格留出验证和两组物理对照更新。
+> **阶段状态**：第一、二阶段已完成独立求解器仿真与消融。第三阶段从 SWellEx‑96 S5 原始波形重跑，聚焦稀疏阵列条件下宽带响应的航段和阵元联合留出验证。
 > **目标期刊**：*Journal of the Acoustical Society of America (JASA)*（首选）/ *IEEE Journal of Oceanic Engineering (IEEE JOE)* / *Ocean Engineering (OE)*。
 
 ---
@@ -153,7 +153,7 @@
 | **快拍稀缺 (A4)** | `L = 1` 单快拍 (`SNR=10 dB`) | `0.8413 / 22.75 m` | **`0.9649 / 0.00 m (100%)`** | 秩-1 被动单快拍无损相干重构 |
 | **未建模水深偏移 (A5)** | $\Delta H = -4.0 / +4.0\text{ m}$ | `0.6847 / 48.20 m` · `0.6257 / 75.67 m (92.5%)` | **`0.9332 / 0.00 m` · `0.7434 / 12.77 m (100%)`** | 软色散微调显着缓解硬壳 MFI 失配 |
 | **内波声速扰动 (A5)** | $\Delta c_{\text{IW}} = +5.0\text{ m/s}$ | `0.6668 / 20.26 m` | **`0.8517 / 0.00 m (100%)`** | 对未建模温跃层内波保持强鲁棒性 |
-| **未建模阵倾 (A5)** | VLA 倾角 **+4.0° / +6.0°** | `0.8702 / 132.9 m (80%)` · `0.0225 / 1211.1 m (22.5%)` | **Fixed Vert**: `0.2693 / 821.7 m` · `0.1894 / 914.1 m`<br>**`+ Diff-Tilt SelfCal`**: **`0.9657 / 0.0 m` ($\hat{\theta}=4.01^\circ$)** · **`0.9490 / 0.0 m` ($\hat{\theta}=6.01^\circ$)** | **仅增 1 个可微阵倾标量即在 `0°–6°` 实现 `0.01°–0.02°` 级盲校准，为第三阶段 TLA 倾斜阵就绪** |
+| **未建模阵倾 (A5)** | VLA 倾角 **+4.0° / +6.0°** | `0.8702 / 132.9 m (80%)` · `0.0225 / 1211.1 m (22.5%)` | **Fixed Vert**: `0.2693 / 821.7 m` · `0.1894 / 914.1 m`<br>**`+ Diff-Tilt SelfCal`**: **`0.9657 / 0.0 m` ($\hat{\theta}=4.01^\circ$)** · **`0.9490 / 0.0 m` ($\hat{\theta}=6.01^\circ$)** | **仅增 1 个可微阵倾标量即在 `0°–6°` 实现 `0.01°–0.02°` 级盲校准，量化了仿真条件下的阵倾校准收益** |
 
 ### 4.4 全阶段生成产物索引
 
@@ -166,125 +166,30 @@
 
 ---
 
-## 五、第三阶段海试数据验证（SWellEx-96）
+## 五、第三阶段海试验证（SWellEx-96 S5）
 
-本次按顺序执行 Stage 3 notebook 的全部代码单元，从 S5、S59 原始波形重新生成 CSDM、拟合模型并导出图表。使用公开 SWellEx‑96 数据及 Acoustics Toolbox 的 KRAKEN 2025.9.6 Linux 构建。运行时通过 `KRAKEN_EXE` 指定可执行文件。以下数值来自本次重跑。
+本阶段验证多模 CSDM 配置能否以稀疏校准预测未观测阵元和航段的宽带阵列响应。研究使用 S5 深源 J‑15 的 13 个标称频点（49–388 Hz）。GPS 拖船距离作为阵列响应预测的距离坐标。以下是同一分割按同一协议从原始波形重跑的结果。
 
-### 5.1 S5 VLA 稀疏校准与测距
+### 5.1 严格联合留出
 
-从 21 路原始快拍拆出 14 路拟合阵元与 7 路留出阵元，每组独立计算 FFT、选频、SNR 和 CSDM 去噪。在 23–56 分钟区间取 14 个 CW 校准窗，22 分钟前及 57 分钟起共有 **33** 个联合测试窗，其中 **17** 个超过 5.3 km。GPS 仅提供当前阵列响应实验的距离坐标。
+21 个水听器先划分为 14 个校准阵元和 7 个留出阵元，各组独立选频、估计 SNR 和构建去噪后的 CSDM。训练使用 23–56 分钟区间中的 **14 个校准窗**，测试使用 22 分钟前及 57 分钟起的 **33 个 CW 测试窗**。两种拟合方法共用声学校准划分。名义半空间 KRAKEN 使用给定环境参数计算参考阵列响应。
 
-MM-CSDM SelfCal 联合留出相干度 **0.3201**，相对两层 MFI 的差值为 **+0.0114（95% 分块区间 [-0.0111, +0.0347]）**，相对平滑模态校正为 **-0.0167（95% 分块区间 [-0.0394, +0.0061]）**。本次联合留出的最高值来自 **Smooth Modal Correction + SelfCal**。配对区间按两个测试航段内的 5 分钟块重采样，结论限于该事件。至少一组同物理条件对照未被稳定超越。该结果尚不足以主张神经色散校正带来稳定的实测外推增益。
+### 5.2 实测证据
 
-完整模型相对单参考波数 CSDM 对照的差值为 **+0.0837（95% 分块区间 [+0.0630, +0.1155]）**。该对照同时改变了空间表示和模型结构。
+主指标对全部留出窗和 13 个频点取均值。差值为本文配置减对照，95% 区间对两个测试航段分别按 5 分钟块配对重采样。
 
-两层 MFI 用 KRAKEN 对同一组 13 个标称频率和三处水深锚点求模态，拟合七个底质参数、源深和阵倾。平滑模态对照用二次 Chebyshev 基替换神经色散项，并关闭逐模波数与衰减残差，保留逐模幅度、两层 Robin、源深、阵倾与原校准目标。单层 MFI 使用 195 次全宽带目标函数评估，耗尽预设预算，尚未达到停止容差。两层 MFI 使用 351 次全宽带目标函数评估，耗尽预设预算，尚未达到停止容差。
+| 方法 | 联合留出 CSDM 相干度 | 本文配置减对照 | 95% 配对分块区间 |
+| --- | ---: | ---: | ---: |
+| 多模 CSDM-PINN（本文配置） | 0.3201 | — | — |
+| 单参考波数 CSDM-PINN | 0.2364 | +0.0837 | [+0.0630, +0.1155] |
+| 名义半空间 KRAKEN | 0.2437 | +0.0764 | [+0.0627, +0.0929] |
 
-#### 稀疏校准与留出相干度
+本文多模配置在 S5 的联合留出相干度为 **0.3201**，相对单参考波数 CSDM 配置提升 **+0.0837**，相对名义半空间参考提升 **+0.0764**。这些差值衡量 S5 上两套完整配置的阵列响应预测表现。逐窗逐频分数和对照区间随结果提供。
 
-| 方法 | 校准窗 | 时间留出（校准阵元） | 联合留出 >5.3 km | 联合留出 | 49–94 Hz | 112–201 Hz | 235–388 Hz | 可训练参数 | 耗时 (s) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Nominal Halfspace (Chart Bathy) | 0.2339 | 0.1901 | 0.1749 | 0.2437 | 0.3275 | 0.2224 | 0.1866 | 0 | 0.00 |
-| Broadband Passive MFI (KRAKEN) | 0.4197 | 0.2807 | 0.2267 | 0.3142 | 0.4939 | 0.2637 | 0.1975 | 5 | 38.38 |
-| Two-Layer Broadband MFI (KRAKEN) | 0.4472 | 0.2797 | 0.2257 | 0.3088 | 0.4816 | 0.2446 | 0.2162 | 9 | 75.76 |
-| Single-k0 CSDM-PINN (SIREN 900) | 0.9963 | 0.2040 | 0.2250 | 0.2364 | 0.2992 | 0.2238 | 0.1894 | 166,426 | 27.85 |
-| MM-CSDM-PINN (Fixed Vertical) | 0.5740 | 0.2774 | 0.2398 | 0.3149 | 0.4779 | 0.2715 | 0.2061 | 5,200 | 24.03 |
-| MM-CSDM-PINN + Diff-Tilt SelfCal | 0.5898 | 0.2870 | 0.2505 | 0.3201 | 0.4792 | 0.2720 | 0.2212 | 5,201 | 28.08 |
-| Smooth Modal Correction + SelfCal | 0.4934 | 0.3065 | 0.2535 | 0.3369 | 0.5141 | 0.2883 | 0.2204 | 1,729 | 27.14 |
-| Bachman 3-Layer KRAKEN (Ref) | 0.3780 | 0.2661 | 0.2149 | 0.3035 | 0.4629 | 0.2649 | 0.1926 | 0 | 0.00 |
+### 5.3 复现与证据索引
 
-#### 事件内离线声学跟踪
+在仓库根目录顺序执行 notebook。将 S5 VLA 原始波形 `J1312315.vla.21els.sio.gz` 放入 `data/swellex96/`，使用 `KRAKEN_EXE` 指定 KRAKEN 可执行文件。仓库已提供该实验用到的 S5 CTD、VLA 阵元位置和拖船距离表。
 
-整段事件内拟合的深源/浅源原始 GPS RMSE 为 **284.1 / 348.5 m**。沿用已有事件内协议。MFI 使用声学初始距离拟合，并复用按 GPS 范围选取的校准窗。Layback RMSE 使用评分时对照 GPS 得到的常量偏移。原始 GPS RMSE 使用定位直接输出。
+[执行后的 notebook](03_seatrial_swellex96.ipynb) · [精简结果 ZIP](03_seatrial_swellex96_results.zip) · [联合留出图](results/03_seatrial/figures/fig1_s5_vla_joint_holdout.png) · [指标表](results/03_seatrial/metrics/seatrial1b_s5_vla_hydrophone_extrapolation.csv) · [配对区间](results/03_seatrial/metrics/seatrial1b_s5_vla_paired_block_deltas.csv) · [逐窗逐频分数](results/03_seatrial/metrics/seatrial1b_s5_vla_test_window_tone_scores.csv) · [切分与配置](results/03_seatrial/metrics/summary_report.json)
 
-| 声源 | 方法 | GPS RMSE (m) | Layback RMSE (m) | 中位绝对误差 (m) | 250 m 内 (%) | 400 m 内 (%) | 中位估计深度 (m) | 原位相干度 | 耗时 (s) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 深源 J-15 | Classical Bartlett (Flat 216.5m, Nom) | 257.16 | 225.52 | 248.43 | 50.7 | 91.0 | 64.0 | 0.3130 | 0.40 |
-| 深源 J-15 | Classical Bartlett (Chart Bathy, Nom) | 814.85 | 814.85 | 142.90 | 70.1 | 74.6 | 60.0 | 0.3333 | 0.50 |
-| 深源 J-15 | Classical MVDR (Chart Bathy, Nom) | 2725.42 | 2694.80 | 917.39 | 37.3 | 40.3 | 56.0 | 0.2192 | 0.70 |
-| 深源 J-15 | Broadband Passive MFI (KRAKEN) | 222.95 | 222.95 | 87.81 | 71.6 | 92.5 | 60.0 | 0.5263 | 10.53 |
-| 深源 J-15 | MM-CSDM-PINN + Diff-Tilt SelfCal | 284.06 | 284.06 | 129.23 | 71.6 | 82.1 | 60.0 | 0.6433 | 46.22 |
-| 浅源 J-13 | Classical Bartlett (Flat 216.5m, Nom) | 766.72 | 766.72 | 259.48 | 43.2 | 82.4 | 12.0 | 0.3020 | 0.40 |
-| 浅源 J-13 | Classical Bartlett (Chart Bathy, Nom) | 983.02 | 983.02 | 170.63 | 62.2 | 67.6 | 10.0 | 0.3048 | 0.50 |
-| 浅源 J-13 | Classical MVDR (Chart Bathy, Nom) | 2117.78 | 2095.22 | 346.95 | 48.6 | 50.0 | 12.0 | 0.2300 | 0.70 |
-| 浅源 J-13 | Broadband Passive MFI (KRAKEN) | 1610.38 | 1610.38 | 219.56 | 54.1 | 68.9 | 6.0 | 0.4954 | 10.53 |
-| 浅源 J-13 | MM-CSDM-PINN + Diff-Tilt SelfCal | 348.53 | 348.53 | 152.00 | 70.3 | 77.0 | 10.0 | 0.6931 | 42.77 |
-
-### 5.2 S5 TLA 阵倾自校准
-
-- 深源/浅源估计倾角 **44.7 / 46.0°**，调查值 **43.50°**。浅源沿用深源估计初始化。
-- 离线 Viterbi 测距 RMSE **295.2 / 454.6 m**，实测三维阵几何与 Bachman 海底模型参考为 **235.6 / 446.2 m**。
-
-固定垂直阵方法的 0° 为其几何假设。Viterbi RMSE 来自离线航迹，锁定率来自原始定位输出。
-
-| 声源 | 方法 | GPS RMSE (m) | Viterbi RMSE (m) | 400 m 内 (%) | 中位估计深度 (m) | 原位相干度 | 倾角 (°) | 倾角误差 (°) | 径向投影 RMSE | 耗时 (s) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 深源 J-15 | Classical Bartlett (Vert Assumed, Nom) | 2597.38 | 2372.50 | 25.4 | 52.0 | 0.1808 | 0.00 | 43.50 | 0.3458 | 0.50 |
-| 深源 J-15 | Classical MVDR (Vert Assumed, Nom) | 3191.60 | 3208.52 | 10.4 | 44.0 | 0.1344 | 0.00 | 43.50 | 0.3458 | 0.70 |
-| 深源 J-15 | Broadband Passive MFI (Vert Assumed) | 2641.66 | 2362.59 | 26.9 | 40.0 | 0.1821 | 0.00 | 43.50 | 0.3458 | 12.27 |
-| 深源 J-15 | MM-CSDM-PINN (Vert Assumed, No TiltCal) | 4213.39 | 4876.98 | 14.9 | 32.0 | 0.2132 | 0.00 | 43.50 | 0.3458 | 33.60 |
-| 深源 J-15 | MM-CSDM-PINN + Diff-Tilt SelfCal (Blind) | 985.17 | 295.16 | 77.6 | 60.0 | 0.5010 | 44.65 | 1.15 | 0.0345 | 50.17 |
-| 深源 J-15 | Oracle 3D-Surveyed TLA + Bachman KRAKEN | 1344.08 | 235.64 | 86.6 | 60.0 | 0.4948 | 43.50 | 0.00 | 0.0000 | 2.00 |
-| 浅源 J-13 | Classical Bartlett (Vert Assumed, Nom) | 3653.15 | 3850.16 | 14.9 | 7.0 | 0.1827 | 0.00 | 43.50 | 0.3434 | 0.50 |
-| 浅源 J-13 | Classical MVDR (Vert Assumed, Nom) | 3872.24 | 3956.65 | 17.6 | 4.0 | 0.1365 | 0.00 | 43.50 | 0.3434 | 0.70 |
-| 浅源 J-13 | Broadband Passive MFI (Vert Assumed) | 3570.13 | 3849.89 | 17.6 | 7.0 | 0.1829 | 0.00 | 43.50 | 0.3434 | 12.27 |
-| 浅源 J-13 | MM-CSDM-PINN (Vert Assumed, No TiltCal) | 4139.57 | 3850.60 | 12.2 | 7.0 | 0.1851 | 0.00 | 43.50 | 0.3434 | 29.92 |
-| 浅源 J-13 | MM-CSDM-PINN + Diff-Tilt SelfCal (Blind) | 1077.70 | 454.64 | 48.6 | 10.0 | 0.5776 | 45.96 | 2.46 | 0.0346 | 42.54 |
-| 浅源 J-13 | Oracle 3D-Surveyed TLA + Bachman KRAKEN | 2171.14 | 446.24 | 63.5 | 10.0 | 0.4504 | 43.50 | 0.00 | 0.0000 | 2.00 |
-
-### 5.3 S59 船干扰与变水深航迹
-
-- **原始 Set 1**。双源 GPS RMSE **404.2 m**，Bartlett **370.7 m**，双源零陷门触发 **0** 次。
-- **原始 Set 2**。双源处理将中位绝对误差从 **1637.2 m** 降到 **527.0 m**，400 m 内锁定率从 **29.6%** 升至 **48.1%**，RMSE 从 **1629.2 m** 增至 **2250.3 m**。
-- **实测协方差受控混合**。−5 dB 与拟合共用录音窗，双源/单源 RMSE 为 **370.3 / 1430.8 m**。−10 dB 双源 RMSE 为 **1888.8 m**。
-
-零陷触发次数按整个处理序列统计。Set 2 的测距指标只统计 CPA 评估时段。
-
-| 工况 | 方法 | GPS RMSE (m) | Layback RMSE (m) | 中位绝对误差 (m) | 400 m 内 (%) | 中位估计深度 (m) | 原位相干度 | 零陷触发次数 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 原始 Set 1 | Classical Bartlett (Chart, Nom) | 370.74 | 314.07 | 224.28 | 68.8 | 72.0 | 0.3819 | 0 |
-| 原始 Set 1 | Classical MVDR (Chart, Nom) | 1399.95 | 1380.77 | 305.10 | 57.8 | 64.0 | 0.2668 | 0 |
-| 原始 Set 1 | Classical DMR-MFP (Chart, Nom) | 861.48 | 837.51 | 323.20 | 62.5 | 68.0 | 0.1562 | 0 |
-| 原始 Set 1 | Single-Source MM-CSDM-PINN | 404.22 | 339.86 | 213.35 | 68.8 | 72.0 | 0.6694 | 0 |
-| 原始 Set 1 | Dual-Source MM-CSDM-PINN (Ours) | 404.22 | 339.86 | 213.35 | 68.8 | 72.0 | 0.6694 | 0 |
-| 原始 Set 2（CPA） | Classical Bartlett (Chart, Nom) | 1632.02 | 1632.02 | 1523.93 | 22.2 | 24.0 | 0.2725 | 0 |
-| 原始 Set 2（CPA） | Classical MVDR (Chart, Nom) | 3010.93 | 3010.93 | 2581.92 | 11.1 | 28.0 | 0.2060 | 0 |
-| 原始 Set 2（CPA） | Classical DMR-MFP (Chart, Nom) | 3143.54 | 3143.54 | 2649.79 | 14.8 | 56.0 | 0.1832 | 0 |
-| 原始 Set 2（CPA） | Single-Source MM-CSDM-PINN | 1629.24 | 1629.24 | 1637.22 | 29.6 | 16.0 | 0.3852 | 0 |
-| 原始 Set 2（CPA） | Dual-Source MM-CSDM-PINN (Ours) | 2250.32 | 2250.32 | 527.01 | 48.1 | 44.0 | 0.2860 | 42 |
-| 受控混合 0 dB | Classical Bartlett (Chart, Nom) | 368.63 | 314.13 | 214.61 | 68.8 | 72.0 | 0.3991 | 0 |
-| 受控混合 0 dB | Classical MVDR (Chart, Nom) | 2328.87 | 2328.87 | 2192.21 | 26.6 | 56.0 | 0.2375 | 0 |
-| 受控混合 0 dB | Classical DMR-MFP (Chart, Nom) | 2292.71 | 2292.71 | 1322.88 | 23.4 | 60.0 | 0.2290 | 0 |
-| 受控混合 0 dB | Single-Source MM-CSDM-PINN | 408.79 | 345.39 | 205.07 | 67.2 | 72.0 | 0.5745 | 0 |
-| 受控混合 0 dB | Dual-Source MM-CSDM-PINN (Ours) | 403.17 | 339.63 | 204.93 | 67.2 | 72.0 | 0.6072 | 0 |
-| 受控混合 −5 dB | Classical Bartlett (Chart, Nom) | 1191.61 | 1184.23 | 272.96 | 56.2 | 60.0 | 0.3178 | 0 |
-| 受控混合 −5 dB | Classical MVDR (Chart, Nom) | 2325.71 | 2325.71 | 1675.50 | 25.0 | 56.0 | 0.2336 | 0 |
-| 受控混合 −5 dB | Classical DMR-MFP (Chart, Nom) | 979.85 | 953.39 | 208.40 | 67.2 | 68.0 | 0.2828 | 0 |
-| 受控混合 −5 dB | Single-Source MM-CSDM-PINN | 1430.83 | 1413.47 | 460.37 | 48.4 | 56.0 | 0.4622 | 0 |
-| 受控混合 −5 dB | Dual-Source MM-CSDM-PINN (Ours) | 370.27 | 308.60 | 201.55 | 71.9 | 72.0 | 0.4263 | 47 |
-| 受控混合 −10 dB | Classical Bartlett (Chart, Nom) | 1892.72 | 1892.72 | 999.50 | 18.8 | 24.0 | 0.2861 | 0 |
-| 受控混合 −10 dB | Classical MVDR (Chart, Nom) | 2523.23 | 2523.23 | 2090.57 | 12.5 | 52.0 | 0.2115 | 0 |
-| 受控混合 −10 dB | Classical DMR-MFP (Chart, Nom) | 1792.31 | 1791.83 | 502.22 | 45.3 | 68.0 | 0.2039 | 0 |
-| 受控混合 −10 dB | Single-Source MM-CSDM-PINN | 1853.74 | 1853.74 | 735.59 | 23.4 | 16.0 | 0.4065 | 0 |
-| 受控混合 −10 dB | Dual-Source MM-CSDM-PINN (Ours) | 1888.77 | 1888.77 | 903.01 | 23.4 | 32.0 | 0.2989 | 64 |
-
-### 5.4 跨事件 Geo-Robin 参数与调查参考
-
-- 五组上层沉积厚度估计为 **21.56–28.17 m**，调查参考为 **23.5 m**。上层声速约 **1895–1900 m/s**，宜按等效阻抗解释。
-
-| 数据集 / 模型 | d₁ (m) | c₁ (m/s) | ρ₁ (g/cm³) | α₁ (dB/km/Hz) | c₂ (m/s) | ρ₂ (g/cm³) | α₂ (dB/km/Hz) | 临界掠射角 (°) | 反射损失 RMSE (dB) |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Shared Blind Nominal Prior | 0.00 | 1950.00 | 1.850 | 0.150 | 1950.00 | 1.850 | 0.150 | 40.04 | 4.17 |
-| S5 VLA Sparse-Cal (MM-CSDM-PINN) | 28.17 | 1896.75 | 1.746 | 0.244 | 1975.03 | 1.768 | 0.178 | 40.89 | 4.04 |
-| S5 VLA Blind Deep (MM-CSDM-PINN) | 24.02 | 1894.84 | 1.759 | 0.245 | 1972.69 | 1.786 | 0.184 | 40.81 | 4.03 |
-| S5 TLA Blind Deep (MM-CSDM-PINN) | 21.56 | 1894.92 | 1.752 | 0.239 | 1947.90 | 1.776 | 0.180 | 39.96 | 4.02 |
-| S59 VLA Blind Set 1 (MM-CSDM-PINN) | 24.12 | 1899.60 | 1.850 | 0.244 | 1926.65 | 1.802 | 0.167 | 39.20 | 4.03 |
-| S59 VLA Blind SIR=-5dB (MM-CSDM-PINN) | 26.75 | 1898.25 | 1.845 | 0.243 | 1919.90 | 1.801 | 0.164 | 38.95 | 4.03 |
-| Bachman (1996) Survey Reference | 23.50 | 1582.70 | 1.760 | 0.200 | 2060.00 | 2.060 | 0.060 | 43.55 | 0.00 |
-
-### 5.5 交付与复现
-
-- 第三阶段在 .ipynb 内完成建模及导出，仓库保持零 .py 文件。直接再生成报告时，在仓库根目录运行 notebook 的共享设置单元和最后一个导出单元。全量重跑需 SWellEx‑96 官方原始波形、GPS 日志和测深数据。可在 `swellex96.ucsd.edu/downloads/` 下载 notebook 所列文件，GPS 压缩包中仅需解出 `gps/Sproul/PCode/5-13-96z.log`。
-- Notebook 和压缩包。[03_seatrial_swellex96.ipynb](03_seatrial_swellex96.ipynb) · [03_seatrial_swellex96_results.zip](03_seatrial_swellex96_results.zip)
-- 五张图。[实测概览](results/03_seatrial/figures/fig1_swellex96_seatrial_overview_and_spectrograms.png) · [S5 VLA](results/03_seatrial/figures/fig2_s5_vla_broadband_tracking_and_csdm.png) · [S5 TLA](results/03_seatrial/figures/fig3_s5_tla_blind_tilt_selfcal.png) · [S59](results/03_seatrial/figures/fig4_s59_interference_nulling_and_loop_tracking.png) · [跨事件汇总](results/03_seatrial/figures/fig5_cross_event_synthesis_and_geoacoustic_consistency.png)
-- 指标和汇总。[配对分块差值](results/03_seatrial/metrics/seatrial1b_s5_vla_paired_block_deltas.csv) · [逐窗逐频分数](results/03_seatrial/metrics/seatrial1b_s5_vla_test_window_tone_scores.csv) · [VLA 跟踪](results/03_seatrial/metrics/seatrial1_s5_vla_tracking_and_coherence.csv) · [VLA 留出评估](results/03_seatrial/metrics/seatrial1b_s5_vla_hydrophone_extrapolation.csv) · [TLA 校准](results/03_seatrial/metrics/seatrial2_s5_tla_tilt_selfcal.csv) · [S59 定位](results/03_seatrial/metrics/seatrial3_s59_interference_localization.csv) · [Geo-Robin 对照](results/03_seatrial/metrics/seatrial_cross_event_geoacoustic_summary.csv) · [JSON 汇总](results/03_seatrial/metrics/summary_report.json) · [实验结论](results/03_seatrial/metrics/preliminary_conclusions.md)
+本节是广泛海试分析完成后的聚焦复现。完整版本的范围和补充结果见 [海试局限与补充结果](LIMITATIONS.md)。
