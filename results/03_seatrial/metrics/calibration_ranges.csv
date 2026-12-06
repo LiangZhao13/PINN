@@ -1,0 +1,85 @@
+Case,Protocol,Window_Index,Calibration_Range_m
+S5 J-15 deep,GPS-range calibration; acoustic test,23,5148.668977777777
+S5 J-15 deep,GPS-range calibration; acoustic test,25,4859.303466666667
+S5 J-15 deep,GPS-range calibration; acoustic test,27,4581.701333333333
+S5 J-15 deep,GPS-range calibration; acoustic test,30,4171.382577777777
+S5 J-15 deep,GPS-range calibration; acoustic test,32,3884.742222222222
+S5 J-15 deep,GPS-range calibration; acoustic test,34,3596.645866666667
+S5 J-15 deep,GPS-range calibration; acoustic test,37,3174.1866666666665
+S5 J-15 deep,GPS-range calibration; acoustic test,40,2769.7504000000004
+S5 J-15 deep,GPS-range calibration; acoustic test,43,2377.0837333333334
+S5 J-15 deep,GPS-range calibration; acoustic test,45,2122.5258666666664
+S5 J-15 deep,GPS-range calibration; acoustic test,47,1857.315555555556
+S5 J-15 deep,GPS-range calibration; acoustic test,50,1496.6444444444444
+S5 J-15 deep,GPS-range calibration; acoustic test,52,1286.205333333333
+S5 J-15 deep,GPS-range calibration; acoustic test,55,1029.4416
+S5 J-13 shallow,GPS-range calibration; acoustic test,23,5148.668977777777
+S5 J-13 shallow,GPS-range calibration; acoustic test,25,4859.303466666667
+S5 J-13 shallow,GPS-range calibration; acoustic test,27,4581.701333333333
+S5 J-13 shallow,GPS-range calibration; acoustic test,30,4171.382577777777
+S5 J-13 shallow,GPS-range calibration; acoustic test,32,3884.742222222222
+S5 J-13 shallow,GPS-range calibration; acoustic test,35,3449.005866666666
+S5 J-13 shallow,GPS-range calibration; acoustic test,37,3174.1866666666665
+S5 J-13 shallow,GPS-range calibration; acoustic test,40,2769.7504000000004
+S5 J-13 shallow,GPS-range calibration; acoustic test,42,2507.1004444444447
+S5 J-13 shallow,GPS-range calibration; acoustic test,45,2122.5258666666664
+S5 J-13 shallow,GPS-range calibration; acoustic test,47,1857.315555555556
+S5 J-13 shallow,GPS-range calibration; acoustic test,50,1496.6444444444444
+S5 J-13 shallow,GPS-range calibration; acoustic test,52,1286.205333333333
+S5 J-13 shallow,GPS-range calibration; acoustic test,55,1029.4416
+S5 J-15 deep,Acoustic-only calibration and test,23,4950.0
+S5 J-15 deep,Acoustic-only calibration and test,25,4750.0
+S5 J-15 deep,Acoustic-only calibration and test,27,4350.0
+S5 J-15 deep,Acoustic-only calibration and test,30,4050.0
+S5 J-15 deep,Acoustic-only calibration and test,32,3800.0
+S5 J-15 deep,Acoustic-only calibration and test,34,3500.0
+S5 J-15 deep,Acoustic-only calibration and test,37,3200.0
+S5 J-15 deep,Acoustic-only calibration and test,40,2800.0
+S5 J-15 deep,Acoustic-only calibration and test,43,2550.0
+S5 J-15 deep,Acoustic-only calibration and test,45,2350.0
+S5 J-15 deep,Acoustic-only calibration and test,47,2100.0
+S5 J-15 deep,Acoustic-only calibration and test,50,1700.0
+S5 J-15 deep,Acoustic-only calibration and test,52,1450.0
+S5 J-15 deep,Acoustic-only calibration and test,55,1150.0
+S5 J-13 shallow,Acoustic-only calibration and test,23,4900.0
+S5 J-13 shallow,Acoustic-only calibration and test,25,4700.0
+S5 J-13 shallow,Acoustic-only calibration and test,27,4450.0
+S5 J-13 shallow,Acoustic-only calibration and test,30,3950.0
+S5 J-13 shallow,Acoustic-only calibration and test,32,3750.0
+S5 J-13 shallow,Acoustic-only calibration and test,35,3400.0
+S5 J-13 shallow,Acoustic-only calibration and test,37,3150.0
+S5 J-13 shallow,Acoustic-only calibration and test,40,2800.0
+S5 J-13 shallow,Acoustic-only calibration and test,42,2600.0
+S5 J-13 shallow,Acoustic-only calibration and test,45,2200.0
+S5 J-13 shallow,Acoustic-only calibration and test,47,2050.0
+S5 J-13 shallow,Acoustic-only calibration and test,50,1650.0
+S5 J-13 shallow,Acoustic-only calibration and test,52,1650.0
+S5 J-13 shallow,Acoustic-only calibration and test,55,1300.0
+S59 Set 1 (high),Acoustic-only calibration and test,0,3700.0
+S59 Set 1 (high),Acoustic-only calibration and test,1,3700.0
+S59 Set 1 (high),Acoustic-only calibration and test,2,3800.0
+S59 Set 1 (high),Acoustic-only calibration and test,3,3700.0
+S59 Set 1 (high),Acoustic-only calibration and test,4,3550.0
+S59 Set 1 (high),Acoustic-only calibration and test,5,3400.0
+S59 Set 1 (high),Acoustic-only calibration and test,6,3200.0
+S59 Set 1 (high),Acoustic-only calibration and test,7,3050.0
+S59 Set 1 (high),Acoustic-only calibration and test,8,2900.0
+S59 Set 1 (high),Acoustic-only calibration and test,9,2700.0
+S59 Set 1 (high),Acoustic-only calibration and test,10,2550.0
+S59 Set 1 (high),Acoustic-only calibration and test,11,2350.0
+S59 Set 1 (high),Acoustic-only calibration and test,12,2150.0
+S59 Set 1 (high),Acoustic-only calibration and test,13,2000.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,0,2950.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,1,4950.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,2,3750.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,3,4950.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,4,1550.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,5,2900.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,6,2850.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,7,6000.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,8,2650.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,9,5200.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,10,5150.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,11,5000.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,12,2150.0
+S59 Set 2 (quiet),Acoustic-only calibration and test,13,1950.0

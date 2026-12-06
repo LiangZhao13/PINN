@@ -1,6 +1,6 @@
 # Research Handoff — 方向一：多模解调宽带与相位无关水声物理信息神经网络（MM-CSDM-PINN）
 
-> **阶段状态**：第一、二阶段已完成独立求解器仿真与消融。第三阶段已从 SWellEx‑96 S5 原始波形重跑，比较本文方法与三类文献 PINN 的五种配置，覆盖深浅两套声源频点及航段和阵元留出。
+> **阶段状态**：第一、二阶段已完成独立求解器仿真与消融。第三阶段复跑 S5 和 S59 两次 VLA 实测，同时比较文献 PINN 与经典 KRAKEN/MFI，并验证未知距离的被动测距和离线追踪。
 > **目标期刊**：*Journal of the Acoustical Society of America (JASA)*（首选）/ *IEEE Journal of Oceanic Engineering (IEEE JOE)* / *Ocean Engineering (OE)*。
 
 ---
@@ -166,71 +166,121 @@
 
 ---
 
-## 五、第三阶段海试验证（SWellEx‑96 S5）
+## 五、第三阶段海试验证（SWellEx‑96 S5 与 S59）
 
-从 S5 VLA 原始 .sio 波形重跑，使用深源 J‑15 和浅源 J‑13。任务是在已知拖船距离处预测阵列响应。两套频点来自同一 S5 事件。使用 KRAKEN 2025.9.6 Linux 构建、官方 CTD、阵元深度和拖船距离。各场景内所有方法使用同一分割和声学校准数据。
+Stage 3 从两次事件的原始 VLA 波形运行。21 路信号先分成 14 路校准阵元和 7 路留出阵元，各组独立完成选频、信噪比估计与 CSDM 去噪。用相同校准窗对比 MM‑CSDM‑PINN、五组文献 PINN 配置、名义半空间 KRAKEN、单层 KRAKEN MFI 和两层 KRAKEN MFI。名义 KRAKEN 是免拟合参考。两组 MFI 使用相同的 CSDM 与相对声级项拟合底质、一个共享源深和一个表观阵倾，采用精确 KRAKEN 求模态，按事件水深锚点合成拷贝。各次 MFI 的搜索评估次数与停止状态见运行诊断。12 次拟合中有 10 次耗尽预设预算、未达到收敛容差。
 
-### 5.1 文献对照与观测协议
+文献 PINN 是本仓库的重实现和实测适配。OceanPINN 与 PreT‑OceanPINN 的幅度版用 CSDM 对角线得到均方根幅度，使用名义 VLA。三组 CSDM 适配版共享 CSDM 数据项和表观阵倾自由度。PreT 仅在名义 KRAKEN 合成场上预训练。本文使用联合多模表示与可微 Robin 约束。这些差异构成完整配置对比。 [OceanPINN](https://doi.org/10.1121/10.0025235) · [PreT‑OceanPINN](https://doi.org/10.1121/10.0039871) · [Adaptive PINN](https://pubmed.ncbi.nlm.nih.gov/40454769/)
 
-| 方法 | 数据项与配置 |
-| --- | --- |
-| OceanPINN（幅度） | Park 等的单参考波数、复包络和 Helmholtz 残差，从校准 CSDM 对角线提取均方根幅度，使用名义垂直 VLA。 |
-| PreT‑OceanPINN（幅度） | 在名义 KRAKEN 合成复包络场上预训练，再对同一批实测校准幅度微调，使用名义垂直 VLA。 |
-| OceanPINN + CSDM | 文献包络骨架，接入相位不变 CSDM 与相对声级项，拟合一个表观阵倾参数。 |
-| PreT‑OceanPINN + CSDM | 在名义 KRAKEN 场预训练后，以与上一行相同的 CSDM 和阵倾自由度适配。 |
-| Adaptive PINN + CSDM | 文献启发的梯度自适应加权，使用本仓库的梯度范数比和指数滑动平均实现，接入相同 CSDM 与阵倾自由度。 |
-| MM‑CSDM‑PINN | 本文多模传播模型，共享同一校准观测和表观阵倾自由度，采用两层等效 Robin 约束。 |
+### 5.1 给定距离的宽带阵列响应
 
-文献模型为本仓库重实现。CSDM 版本是为共同实测任务适配的版本。文献 PINN 采用逐频训练，S5 微调 900 步。PreT 合成预训练 500 步。本文采用 240 步联合宽带优化。所有结果使用同一固定训练种子，算法配置各自报告。 [OceanPINN](https://doi.org/10.1121/10.0025235) · [PreT‑OceanPINN](https://doi.org/10.1121/10.0039871) · [Adaptive PINN](https://pubmed.ncbi.nlm.nih.gov/40454769/)
-
-21 个水听器先分为 14 路校准和 7 路留出，再分别选频、估计 SNR、构建 CSDM。校准从 23–56 分钟间抽取 CW 窗，测试使用 22 分钟前与 57 分钟起的 CW 窗。声学门限为平均音调 SNR ≥ 4 dB。两个留出航段分别按五分钟块做配对重采样。
-
-| 声源 | 频点 | 校准窗 | 早段留出窗 | 晚段留出窗 | >5.3 km 留出窗 |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| S5 J-15 deep | 13 | 14 | 17 | 16 | 17 |
-| S5 J-13 shallow | 9 | 14 | 22 | 17 | 22 |
-
-### 5.2 全部实测结果
-
-联合留出使用 7 个留出阵元与全部留出航段。时间留出使用校准阵元与留出航段。阵元留出使用留出阵元与校准时间窗。早段、晚段和远距列是联合留出的子集。所有相干度均对相应窗口及标称频点取平均。
+S5 深源 J‑15 与浅源 J‑13 分别采用 13 和 9 个频点，从 23–56 分钟的连续波窗口中取 14 个校准窗。测试使用 22 分钟前与 57 分钟起的两段留出航段，深源 33 窗，浅源 39 窗。给定拖船参考距离，报告所有方法在相同观测上的 CSDM 相干度。联合留出用留出阵元和留出航段。单独阵元留出使用校准时间窗。远距列按距离大于 5.3 km 取联合留出子集。
 
 | 声源 | 方法 | 联合留出 | 时间留出 | 阵元留出 | 早段联合 | 晚段联合 | >5.3 km 联合 |
-| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| S5 J-15 deep | MM-CSDM-PINN | 0.3201 | 0.2870 | 0.4793 | 0.2505 | 0.3941 | 0.2505 |
-| S5 J-15 deep | OceanPINN (magnitude) | 0.1771 | 0.1512 | 0.1928 | 0.1569 | 0.1984 | 0.1569 |
-| S5 J-15 deep | PreT-OceanPINN (magnitude) | 0.2036 | 0.1775 | 0.2504 | 0.2100 | 0.1969 | 0.2100 |
-| S5 J-15 deep | OceanPINN + CSDM | 0.2748 | 0.2392 | 0.5413 | 0.2218 | 0.3311 | 0.2218 |
-| S5 J-15 deep | PreT-OceanPINN + CSDM | 0.2486 | 0.2066 | 0.6571 | 0.1822 | 0.3190 | 0.1822 |
-| S5 J-15 deep | Adaptive PINN + CSDM | 0.2785 | 0.2422 | 0.5235 | 0.2316 | 0.3283 | 0.2316 |
-| S5 J-13 shallow | MM-CSDM-PINN | 0.2760 | 0.2269 | 0.4386 | 0.2491 | 0.3109 | 0.2491 |
-| S5 J-13 shallow | OceanPINN (magnitude) | 0.0956 | 0.0393 | 0.0913 | 0.1044 | 0.0843 | 0.1044 |
-| S5 J-13 shallow | PreT-OceanPINN (magnitude) | 0.0972 | 0.0449 | 0.0957 | 0.1052 | 0.0869 | 0.1052 |
-| S5 J-13 shallow | OceanPINN + CSDM | 0.2093 | 0.1688 | 0.3678 | 0.1394 | 0.2998 | 0.1394 |
-| S5 J-13 shallow | PreT-OceanPINN + CSDM | 0.2128 | 0.1865 | 0.3513 | 0.1474 | 0.2975 | 0.1474 |
-| S5 J-13 shallow | Adaptive PINN + CSDM | 0.2192 | 0.1688 | 0.3491 | 0.1608 | 0.2949 | 0.1608 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| S5 深源 J-15 | MM-CSDM-PINN | 0.3201 | 0.2870 | 0.4793 | 0.2505 | 0.3941 | 0.2505 |
+| S5 深源 J-15 | OceanPINN (magnitude) | 0.1771 | 0.1512 | 0.1928 | 0.1569 | 0.1984 | 0.1569 |
+| S5 深源 J-15 | PreT-OceanPINN (magnitude) | 0.2036 | 0.1775 | 0.2504 | 0.2100 | 0.1969 | 0.2100 |
+| S5 深源 J-15 | OceanPINN + CSDM | 0.2748 | 0.2392 | 0.5413 | 0.2218 | 0.3311 | 0.2218 |
+| S5 深源 J-15 | PreT-OceanPINN + CSDM | 0.2486 | 0.2066 | 0.6571 | 0.1822 | 0.3190 | 0.1822 |
+| S5 深源 J-15 | Adaptive PINN + CSDM | 0.2785 | 0.2422 | 0.5235 | 0.2316 | 0.3283 | 0.2316 |
+| S5 深源 J-15 | KRAKEN nominal + Bartlett | 0.2437 | 0.1901 | 0.2875 | 0.1749 | 0.3169 | 0.1749 |
+| S5 深源 J-15 | KRAKEN MFI (halfspace) | 0.3142 | 0.2807 | 0.4408 | 0.2267 | 0.4071 | 0.2267 |
+| S5 深源 J-15 | KRAKEN MFI (two-layer) | 0.3088 | 0.2797 | 0.4643 | 0.2257 | 0.3970 | 0.2257 |
+| S5 浅源 J-13 | MM-CSDM-PINN | 0.2760 | 0.2269 | 0.4386 | 0.2491 | 0.3109 | 0.2491 |
+| S5 浅源 J-13 | OceanPINN (magnitude) | 0.0956 | 0.0393 | 0.0913 | 0.1044 | 0.0843 | 0.1044 |
+| S5 浅源 J-13 | PreT-OceanPINN (magnitude) | 0.0972 | 0.0449 | 0.0957 | 0.1052 | 0.0869 | 0.1052 |
+| S5 浅源 J-13 | OceanPINN + CSDM | 0.2093 | 0.1688 | 0.3678 | 0.1394 | 0.2998 | 0.1394 |
+| S5 浅源 J-13 | PreT-OceanPINN + CSDM | 0.2128 | 0.1865 | 0.3513 | 0.1474 | 0.2975 | 0.1474 |
+| S5 浅源 J-13 | Adaptive PINN + CSDM | 0.2192 | 0.1688 | 0.3491 | 0.1608 | 0.2949 | 0.1608 |
+| S5 浅源 J-13 | KRAKEN nominal + Bartlett | 0.2242 | 0.1653 | 0.2526 | 0.1978 | 0.2584 | 0.1978 |
+| S5 浅源 J-13 | KRAKEN MFI (halfspace) | 0.2567 | 0.1952 | 0.4555 | 0.2243 | 0.2987 | 0.2243 |
+| S5 浅源 J-13 | KRAKEN MFI (two-layer) | 0.2716 | 0.2080 | 0.4670 | 0.2292 | 0.3264 | 0.2292 |
 
-| 声源 | 文献对照 | MM 减对照 | 95% 配对分块区间 |
-| --- | --- | ---: | ---: |
-| S5 J-15 deep | OceanPINN (magnitude) | +0.1431 | [+0.1255, +0.1672] |
-| S5 J-15 deep | PreT-OceanPINN (magnitude) | +0.1165 | [+0.0886, +0.1499] |
-| S5 J-15 deep | OceanPINN + CSDM | +0.0453 | [+0.0235, +0.0732] |
-| S5 J-15 deep | PreT-OceanPINN + CSDM | +0.0716 | [+0.0441, +0.1037] |
-| S5 J-15 deep | Adaptive PINN + CSDM | +0.0416 | [+0.0231, +0.0670] |
-| S5 J-13 shallow | OceanPINN (magnitude) | +0.1804 | [+0.1509, +0.2147] |
-| S5 J-13 shallow | PreT-OceanPINN (magnitude) | +0.1788 | [+0.1500, +0.2113] |
-| S5 J-13 shallow | OceanPINN + CSDM | +0.0667 | [+0.0298, +0.1076] |
-| S5 J-13 shallow | PreT-OceanPINN + CSDM | +0.0632 | [+0.0365, +0.0918] |
-| S5 J-13 shallow | Adaptive PINN + CSDM | +0.0568 | [+0.0241, +0.0962] |
+经典对照的联合留出效应量按五分钟块在早段与晚段分别做配对重采样。全部物理与文献对照的配对区间随结果提供。区间反映事件内窗口差异，训练使用一组固定随机种子。
 
-- S5 J-15 deep 的联合相干度为 **0.3201**，高于最高文献对照 **Adaptive PINN + CSDM（0.2785）**。本文减该对照为 **+0.0416**，95% 配对分块区间 **[+0.0231, +0.0670]**。五条文献对照中有 **5 条**的差值区间下界高于零。
-- S5 J-13 shallow 的联合相干度为 **0.2760**，高于最高文献对照 **Adaptive PINN + CSDM（0.2192）**。本文减该对照为 **+0.0568**，95% 配对分块区间 **[+0.0241, +0.0962]**。五条文献对照中有 **5 条**的差值区间下界高于零。
+| 声源 | 物理基线 | MM 减基线 | 95% 配对分块区间 |
+| --- | ---: | ---: | ---: |
+| S5 深源 J-15 | KRAKEN nominal + Bartlett | +0.0764 | [+0.0627, +0.0929] |
+| S5 深源 J-15 | KRAKEN MFI (halfspace) | +0.0060 | [-0.0246, +0.0386] |
+| S5 深源 J-15 | KRAKEN MFI (two-layer) | +0.0114 | [-0.0111, +0.0347] |
+| S5 浅源 J-13 | KRAKEN nominal + Bartlett | +0.0518 | [+0.0226, +0.0760] |
+| S5 浅源 J-13 | KRAKEN MFI (halfspace) | +0.0193 | [+0.0034, +0.0303] |
+| S5 浅源 J-13 | KRAKEN MFI (two-layer) | +0.0045 | [-0.0138, +0.0192] |
 
-仅留出阵元、仍在校准时间窗评分时，深源的 PreT‑OceanPINN + CSDM 相干度为 **0.6571**，高于本文配置的 **0.4793**。这是与联合留出不同的测试条件。
+- S5 深源 J-15。本文为 **0.3201**，最高对照为 **KRAKEN MFI (halfspace)（0.3142）**，差值 **+0.0060**，95% 分块区间 **[-0.0246, +0.0386]**。
+- S5 浅源 J-13。本文为 **0.2760**，最高对照为 **KRAKEN MFI (two-layer)（0.2716）**，差值 **+0.0045**，95% 分块区间 **[-0.0138, +0.0192]**。
 
-这里的区间衡量同一事件内的配对窗口差异。两套音调来源、校准和适配配置均在表中列出，结论适用于给定距离下的 S5 VLA 响应预测。此前的经典物理基线、事件内跟踪、TLA 阵倾与 S59 干扰仍可查阅带结果的旧提交。 [历史完整实验](https://github.com/LiangZhao13/PINN/tree/679f3299f2e3f6bd32c9bb2e27c1c397109b6001/results/03_seatrial)
+### 5.2 未知距离的被动测距与离线追踪
+
+**拖船距离校准，声学测试。** 冻结上节的 S5 拟合。每个留出窗在固定 50 m 距离网格上，以留出阵元的声学 CSDM 形成匹配场距离谱。测试时不输入拖船距离坐标。
+
+**纯声学校准与测试。** 所有单源拟合方法使用名义 KRAKEN/Bartlett 在校准阵元和校准窗得到的声学距离初值。冻结模型后对留出窗做同样的距离搜索。S5 用上节的 CW 划分。S59 的高源级 Set 1 与低源级 Set 2 使用前 14 个窗口校准，在 15 分钟起的 49 个原始录音窗测试，保留低信噪比窗。S59 额外比较以校准窗独立拟合的 MM‑CSDM 秩二与自适应水面零陷组合。MVDR 和 DMR 共享名义传播拷贝。频组与大致声源类别已知，主任务是估计距离。
+
+逐窗原始定位取距离谱峰值。所有方法的跟踪共用同一离线 Viterbi 算法，各留出航段独立回溯。GPS 仅用于纯声学协议的事后评分。评分参考是同期拖船 GPS 距离，没有以测试段拟合声源拖曳偏移。这里的留出指本轮参数拟合，两个事件也用于此前的模型开发。以下各格为 **逐窗峰值 RMSE / 离线跟踪 RMSE**，单位 m。
+
+#### S5 给定距离校准后的盲测距
+
+| 方法 | S5 深源 J-15 | S5 浅源 J-13 |
+| --- | ---: | ---: |
+| MM-CSDM-PINN | 392.2 / 321.6 | 1045.1 / 316.4 |
+| OceanPINN (magnitude) | 3610.0 / 4220.7 | 3982.4 / 3982.4 |
+| PreT-OceanPINN (magnitude) | 3526.5 / 546.8 | 3494.8 / 4146.5 |
+| OceanPINN + CSDM | 4242.4 / 4119.9 | 3247.6 / 3549.9 |
+| PreT-OceanPINN + CSDM | 3909.3 / 4164.1 | 2851.7 / 1686.5 |
+| Adaptive PINN + CSDM | 3850.2 / 4157.3 | 3213.0 / 1988.8 |
+| KRAKEN nominal + Bartlett | 2614.1 / 484.1 | 2014.7 / 444.0 |
+| KRAKEN MFI (halfspace) | 987.3 / 276.8 | 1287.5 / 330.1 |
+| KRAKEN MFI (two-layer) | 364.4 / 298.0 | 1508.5 / 341.0 |
+| KRAKEN nominal + MVDR | 1509.3 / 528.6 | 2275.9 / 687.9 |
+| KRAKEN nominal + DMR | 4460.3 / 1921.8 | 3720.1 / 4622.3 |
+| MM-CSDM rank-2 + surface null | — | — |
+
+#### S5 与 S59 纯声学测距
+
+| 方法 | S5 深源 J-15 | S5 浅源 J-13 | S59 Set 1（高源级） | S59 Set 2（低源级） |
+| --- | ---: | ---: | ---: | ---: |
+| MM-CSDM-PINN | 1692.1 / 429.9 | 1618.9 / 459.4 | 1244.7 / 256.3 | 1693.0 / 513.1 |
+| OceanPINN (magnitude) | 3080.1 / 1066.5 | 3981.9 / 3950.6 | 2141.1 / 359.3 | 2405.8 / 2380.4 |
+| PreT-OceanPINN (magnitude) | 3587.2 / 3646.3 | 4565.6 / 5742.2 | 2540.2 / 522.4 | 2580.6 / 2299.8 |
+| OceanPINN + CSDM | 4055.6 / 3968.8 | 3246.4 / 3443.3 | 773.9 / 689.9 | 2555.5 / 1437.0 |
+| PreT-OceanPINN + CSDM | 3709.5 / 4053.2 | 2963.9 / 3480.5 | 2011.9 / 789.4 | 2491.7 / 955.0 |
+| Adaptive PINN + CSDM | 3749.1 / 3980.6 | 2960.8 / 1966.4 | 924.1 / 775.4 | 2834.1 / 1544.4 |
+| KRAKEN nominal + Bartlett | 2614.1 / 484.1 | 2014.7 / 444.0 | 1197.2 / 233.6 | 2025.1 / 699.6 |
+| KRAKEN MFI (halfspace) | 1838.4 / 529.9 | 1177.0 / 406.2 | 456.2 / 315.7 | 1332.8 / 522.8 |
+| KRAKEN MFI (two-layer) | 2243.2 / 572.5 | 2027.8 / 381.1 | 487.5 / 347.4 | 2325.8 / 978.4 |
+| KRAKEN nominal + MVDR | 1509.3 / 528.6 | 2275.9 / 687.9 | 1170.5 / 247.9 | 2580.4 / 3308.4 |
+| KRAKEN nominal + DMR | 4460.3 / 1921.8 | 3720.1 / 4622.3 | 2042.4 / 1307.5 | 2417.1 / 1110.8 |
+| MM-CSDM rank-2 + surface null | — | — | 286.5 / 286.5 | 1965.6 / 649.5 |
+
+#### S59 水面船经过区间（15–42 分钟）
+
+| 方法 | S59 Set 1（高源级） | S59 Set 2（低源级） |
+| --- | ---: | ---: |
+| MM-CSDM-PINN | 1620.8 / 149.8 | 1954.6 / 527.1 |
+| OceanPINN (magnitude) | 2582.6 / 202.4 | 2702.2 / 3027.8 |
+| PreT-OceanPINN (magnitude) | 3393.0 / 616.1 | 2943.2 / 3057.3 |
+| OceanPINN + CSDM | 966.9 / 896.6 | 3028.6 / 1615.7 |
+| PreT-OceanPINN + CSDM | 2603.4 / 1004.8 | 2946.4 / 1010.6 |
+| Adaptive PINN + CSDM | 952.0 / 1009.3 | 3273.2 / 1104.6 |
+| KRAKEN nominal + Bartlett | 1585.3 / 180.4 | 2447.8 / 767.9 |
+| KRAKEN MFI (halfspace) | 181.1 / 181.1 | 1284.6 / 195.8 |
+| KRAKEN MFI (two-layer) | 228.5 / 228.5 | 2962.7 / 1013.9 |
+| KRAKEN nominal + MVDR | 1249.5 / 198.8 | 3176.6 / 4144.4 |
+| KRAKEN nominal + DMR | 2522.9 / 1741.3 | 2826.5 / 1011.2 |
+| MM-CSDM rank-2 + surface null | 148.6 / 148.6 | 2341.0 / 832.9 |
+
+- S5 深源 J-15（拖船距离校准）。本文离线 RMSE 为 **321.6 m**，最低值为 **KRAKEN MFI (halfspace)（276.8 m）**。
+- S5 浅源 J-13（拖船距离校准）。本文离线 RMSE 为 **316.4 m**，最低值为 **MM-CSDM-PINN（316.4 m）**。
+- S5 深源 J-15（纯声学校准）。本文离线 RMSE 为 **429.9 m**，最低值为 **MM-CSDM-PINN（429.9 m）**。
+- S5 浅源 J-13（纯声学校准）。本文离线 RMSE 为 **459.4 m**，最低值为 **KRAKEN MFI (two-layer)（381.1 m）**。
+- S59 Set 1（高源级）（纯声学校准）。本文离线 RMSE 为 **256.3 m**，最低值为 **KRAKEN nominal + Bartlett（233.6 m）**。
+- S59 Set 2（低源级）（纯声学校准）。本文离线 RMSE 为 **513.1 m**，最低值为 **MM-CSDM-PINN（513.1 m）**。
+
+S59 高源级的秩二拟合与水面零陷组合达到 **286.5 m** 逐窗 RMSE，本文单源配置为 **1244.7 m**。在低源级，该组合的离线 RMSE 为 **649.5 m**，本文单源配置为 **513.1 m**。两套配置同时改变拟合与声学评分，分别列出逐窗和离线结果。
 
 ### 5.3 复现与交付
 
-将 `J1312315.vla.21els.sio.gz` 放入 `data/swellex96/`，将 `KRAKEN_EXE` 指向可执行文件，并在仓库根目录顺序运行 Stage 3 notebook。
+在仓库根目录顺序运行 Stage 3 notebook。输入为 S5/S59 原始 VLA 波形、CTD、阵元深度、S5 距离参考和 S59 `gps/Sproul/PCode/5-13-96z.log`。用 `KRAKEN_EXE` 指定官方求解器可执行文件，本次使用 2025.9.6 Linux 构建。所有模型、任务和子集的数值随结果提供，逐窗距离和校准距离单独导出。
 
-[Notebook](03_seatrial_swellex96.ipynb) · [结果 ZIP](03_seatrial_swellex96_results.zip) · [对比图](results/03_seatrial/figures/fig1_s5_literature_pinn_benchmark.png) · [汇总指标](results/03_seatrial/metrics/s5_literature_benchmark.csv) · [全部配对区间](results/03_seatrial/metrics/s5_literature_paired_deltas.csv) · [逐窗逐频](results/03_seatrial/metrics/s5_literature_window_tone_scores.csv) · [切分与运行参数](results/03_seatrial/metrics/summary_report.json)
+[执行后的 Notebook](03_seatrial_swellex96.ipynb) · [结果 ZIP](03_seatrial_swellex96_results.zip) · [场预测指标](results/03_seatrial/metrics/s5_field_prediction.csv) · [配对区间](results/03_seatrial/metrics/s5_field_paired_deltas.csv) · [定位指标](results/03_seatrial/metrics/passive_range_metrics.csv) · [逐窗航迹](results/03_seatrial/metrics/passive_range_tracks.csv) · [校准诊断](results/03_seatrial/metrics/calibration_diagnostics.csv)
