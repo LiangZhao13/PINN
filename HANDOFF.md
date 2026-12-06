@@ -1,6 +1,6 @@
 # Research Handoff — 方向一：多模解调宽带与相位无关水声物理信息神经网络（MM-CSDM-PINN）
 
-> **阶段状态**：第一、二阶段已完成独立求解器仿真与消融。第三阶段复跑 S5 和 S59 两次 VLA 实测，同时比较文献 PINN 与经典 KRAKEN/MFI，并验证未知距离的被动测距和离线追踪。
+> **阶段状态**：第一、二阶段已完成独立求解器仿真与消融。第三阶段复跑 S5 和 S59 两次 VLA 实测，同时比较文献 PINN 与经典 KRAKEN/MFI，并验证未知距离的被动测距和离线追踪。 神经配置完成三个新增随机种子的复测。
 > **目标期刊**：*Journal of the Acoustical Society of America (JASA)*（首选）/ *IEEE Journal of Oceanic Engineering (IEEE JOE)* / *Ocean Engineering (OE)*。
 
 ---
@@ -168,6 +168,8 @@
 
 ## 五、第三阶段海试验证（SWellEx‑96 S5 与 S59）
 
+以下 §5.1–5.3 是原始种子 2026 的对照与协议。三次新增训练的汇总见 [§5.4](#54-神经配置的训练种子复测)。
+
 Stage 3 从两次事件的原始 VLA 波形运行。21 路信号先分成 14 路校准阵元和 7 路留出阵元，各组独立完成选频、信噪比估计与 CSDM 去噪。用相同校准窗对比 MM‑CSDM‑PINN、五组文献 PINN 配置、名义半空间 KRAKEN、单层 KRAKEN MFI 和两层 KRAKEN MFI。名义 KRAKEN 是免拟合参考。两组 MFI 使用相同的 CSDM 与相对声级项拟合底质、一个共享源深和一个表观阵倾，采用精确 KRAKEN 求模态，按事件水深锚点合成拷贝。各次 MFI 的搜索评估次数与停止状态见运行诊断。12 次拟合中有 10 次耗尽预设预算、未达到收敛容差。
 
 文献 PINN 是本仓库的重实现和实测适配。OceanPINN 与 PreT‑OceanPINN 的幅度版用 CSDM 对角线得到均方根幅度，使用名义 VLA。三组 CSDM 适配版共享 CSDM 数据项和表观阵倾自由度。PreT 仅在名义 KRAKEN 合成场上预训练。本文使用联合多模表示与可微 Robin 约束。这些差异构成完整配置对比。 [OceanPINN](https://doi.org/10.1121/10.0025235) · [PreT‑OceanPINN](https://doi.org/10.1121/10.0039871) · [Adaptive PINN](https://pubmed.ncbi.nlm.nih.gov/40454769/)
@@ -284,3 +286,55 @@ S59 高源级的秩二拟合与水面零陷组合达到 **286.5 m** 逐窗 RMSE�
 在仓库根目录顺序运行 Stage 3 notebook。输入为 S5/S59 原始 VLA 波形、CTD、阵元深度、S5 距离参考和 S59 `gps/Sproul/PCode/5-13-96z.log`。用 `KRAKEN_EXE` 指定官方求解器可执行文件，本次使用 2025.9.6 Linux 构建。所有模型、任务和子集的数值随结果提供，逐窗距离和校准距离单独导出。
 
 [执行后的 Notebook](03_seatrial_swellex96.ipynb) · [结果 ZIP](03_seatrial_swellex96_results.zip) · [场预测指标](results/03_seatrial/metrics/s5_field_prediction.csv) · [配对区间](results/03_seatrial/metrics/s5_field_paired_deltas.csv) · [定位指标](results/03_seatrial/metrics/passive_range_metrics.csv) · [逐窗航迹](results/03_seatrial/metrics/passive_range_tracks.csv) · [校准诊断](results/03_seatrial/metrics/calibration_diagnostics.csv)
+
+### 5.4 神经配置的训练种子复测
+
+从同一组切分出发，新增训练种子 **17、42、2027**。每个种子重训本文单源和五组文献神经配置，并重训 S59 两种实录下的秩二零陷配置，共 **114 次神经拟合**。使用同样的波形、校准窗、阵元、声学距离初值、预训练数据和定位网格。PreT 预训练和实测微调均重新执行。将模型更新的随机性与同一事件内的采样差异分开报告。
+
+均值和样本标准差使用新增三次运行，原始种子 2026 保留在原表和各项汇总 CSV 的参考列。标 † 的经典对照是固定参考值。以下配对次数描述这三次训练的方向。重复使用相同海试录音，区间和种子波动的推断范围仍限于这批数据。
+
+#### 给定距离的联合留出 CSDM 相干度
+
+| 方法 | S5 深源联合留出 | S5 浅源联合留出 |
+| --- | ---: | ---: |
+| MM-CSDM-PINN | 0.3210 ± 0.0030 | 0.2741 ± 0.0014 |
+| OceanPINN (magnitude) | 0.1697 ± 0.0144 | 0.0967 ± 0.0023 |
+| PreT-OceanPINN (magnitude) | 0.2150 ± 0.0037 | 0.0992 ± 0.0033 |
+| OceanPINN + CSDM | 0.2708 ± 0.0067 | 0.2254 ± 0.0069 |
+| PreT-OceanPINN + CSDM | 0.2470 ± 0.0054 | 0.2263 ± 0.0119 |
+| Adaptive PINN + CSDM | 0.2816 ± 0.0053 | 0.2144 ± 0.0152 |
+| KRAKEN nominal + Bartlett | 0.2437† | 0.2242† |
+| KRAKEN MFI (halfspace) | 0.3142† | 0.2567† |
+| KRAKEN MFI (two-layer) | 0.3088† | 0.2716† |
+
+#### 未知距离的离线追踪 RMSE（m）
+
+| 方法 | S5 深源 GPS 校准 | S5 浅源 GPS 校准 | S5 深源纯声学 | S5 浅源纯声学 | S59 高源级纯声学 | S59 低源级纯声学 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| MM-CSDM-PINN | 324.2 ± 4.4 | 315.7 ± 2.2 | 418.5 ± 2.9 | 461.4 ± 1.4 | 269.1 ± 9.7 | 523.6 ± 170.6 |
+| OceanPINN (magnitude) | 4172.5 ± 347.2 | 5010.5 ± 648.5 | 4070.1 ± 495.3 | 4060.0 ± 179.2 | 1179.3 ± 1328.2 | 2250.0 ± 352.0 |
+| PreT-OceanPINN (magnitude) | 2553.3 ± 1445.0 | 4372.6 ± 203.1 | 3667.0 ± 585.2 | 3932.3 ± 328.5 | 1210.4 ± 1005.1 | 2381.3 ± 62.9 |
+| OceanPINN + CSDM | 4126.3 ± 4.8 | 1974.6 ± 8.8 | 3986.9 ± 12.0 | 2223.3 ± 83.1 | 791.0 ± 36.5 | 1598.3 ± 111.0 |
+| PreT-OceanPINN + CSDM | 4101.2 ± 20.1 | 3465.5 ± 185.5 | 3974.8 ± 28.9 | 2821.9 ± 688.8 | 810.1 ± 24.8 | 1806.6 ± 835.9 |
+| Adaptive PINN + CSDM | 4132.1 ± 8.4 | 2021.8 ± 193.9 | 3992.8 ± 10.0 | 2255.7 ± 279.4 | 774.3 ± 12.0 | 2232.6 ± 895.1 |
+| KRAKEN nominal + Bartlett | 484.1† | 444.0† | 484.1† | 444.0† | 233.6† | 699.6† |
+| KRAKEN MFI (halfspace) | 276.8† | 330.1† | 529.9† | 406.2† | 315.7† | 522.8† |
+| KRAKEN MFI (two-layer) | 298.0† | 341.0† | 572.5† | 381.1† | 347.4† | 978.4† |
+| KRAKEN nominal + MVDR | 528.6† | 687.9† | 528.6† | 687.9† | 247.9† | 3308.4† |
+| KRAKEN nominal + DMR | 1921.8† | 4622.3† | 1921.8† | 4622.3† | 1307.5† | 1110.8† |
+| MM-CSDM rank-2 + surface null | — | — | — | — | 290.4 ± 0.7 | 592.8 ± 125.1 |
+
+- **S5 深源联合留出**。本文为 **0.3210 ± 0.0030**，对最高文献 PINN 均值 Adaptive PINN + CSDM 的配对差为 **+0.0395 ± 0.0024**（3/3 种子占优）。对最高经典固定参考 KRAKEN MFI (halfspace) 的差为 **+0.0069 ± 0.0030**（3/3 占优）。
+- **S5 浅源联合留出**。本文为 **0.2741 ± 0.0014**，对最高文献 PINN 均值 PreT-OceanPINN + CSDM 的配对差为 **+0.0477 ± 0.0107**（3/3 种子占优）。对最高经典固定参考 KRAKEN MFI (two-layer) 的差为 **+0.0025 ± 0.0014**（3/3 占优）。
+- **S5 深源纯声学离线追踪**。本文 **418.5 ± 2.9 m**，最低 RMSE 对照为 KRAKEN nominal + Bartlett，**484.1† m**。同种子或固定参考对比中，本文在 **3/3** 个种子下误差更低。
+- **S5 浅源纯声学离线追踪**。本文 **461.4 ± 1.4 m**，最低 RMSE 对照为 KRAKEN MFI (two-layer)，**381.1† m**。同种子或固定参考对比中，本文在 **0/3** 个种子下误差更低。
+- **S59 高源级纯声学离线追踪**。本文 **269.1 ± 9.7 m**，最低 RMSE 对照为 KRAKEN nominal + Bartlett，**233.6† m**。同种子或固定参考对比中，本文在 **0/3** 个种子下误差更低。
+- **S59 低源级纯声学离线追踪**。本文 **523.6 ± 170.6 m**，最低 RMSE 对照为 KRAKEN MFI (halfspace)，**522.8† m**。同种子或固定参考对比中，本文在 **2/3** 个种子下误差更低。
+
+S59 高源级的秩二零陷配置取得 **290.4 ± 0.7 m** 的逐窗 RMSE，本文单源配置为 **1081.9 ± 260.6 m**。低源级单源配置的离线 RMSE 随种子在 **370.6–707.5 m** 之间波动。给定距离相干度与轨迹峰值选择对训练随机性的敏感程度不同。
+
+§5.1 相对于最强 MFI 的事件内分块配对区间仍跨零。三个训练种子对同一个固定 MFI 参考的排序提供训练稳定性证据。
+
+逐窗峰值 RMSE、中位绝对误差、400 m 锁定率、S59 船只经过子集、场预测的其他留出方式，以及逐种子配对差值均随结果提供。
+
+[三种子复现 Notebook](03b_seatrial_seed_robustness.ipynb) · [场预测均值与标准差](results/03_seatrial/seed_robustness/s5_field_mean_sd.csv) · [定位均值与标准差](results/03_seatrial/seed_robustness/passive_range_mean_sd.csv) · [场预测逐种子](results/03_seatrial/seed_robustness/s5_field_by_seed.csv) · [定位逐种子](results/03_seatrial/seed_robustness/passive_range_by_seed.csv) · [场预测配对差](results/03_seatrial/seed_robustness/s5_field_paired_seed_gains.csv) · [定位配对差](results/03_seatrial/seed_robustness/passive_range_paired_seed_gains.csv) · [运行清单](results/03_seatrial/seed_robustness/seed_summary.json)

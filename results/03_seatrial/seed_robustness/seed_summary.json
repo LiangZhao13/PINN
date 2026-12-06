@@ -1,0 +1,29 @@
+{
+  "primary_stage3_reference_commit": "d94284056f3928223086ffa1180252724198158c",
+  "original_reference_seed": 2026,
+  "supplemental_seeds": [
+    17,
+    42,
+    2027
+  ],
+  "statistics": "Mean and sample standard deviation (ddof=1) across the three supplemental seeds only.",
+  "seeding": "All neural fit entry points reinitialize PyTorch from the indicated seed, including any PreT initialization, batch draws, physics collocation and S59 rank-two fit.",
+  "hardware": {
+    "torch_version": "2.15.0+cpu",
+    "cpu_threads_per_worker": 2
+  },
+  "data": "Fixed S5/S59 recordings, receiver/time splits, reference distances and acoustic initialization from primary Stage 3.",
+  "classical_baselines": "The 2026 classical configuration values are fixed references and have no supplemental SD.",
+  "comparison_direction": "For field coherence, positive = MM minus baseline. For RMSE, positive = baseline minus MM.",
+  "row_counts": {
+    "s5_field_by_seed.csv": 36,
+    "passive_range_by_seed.csv": 156,
+    "seed_calibration_diagnostics.csv": 114,
+    "s5_field_mean_sd.csv": 18,
+    "passive_range_mean_sd.csv": 92,
+    "s5_field_paired_seed_gains.csv": 16,
+    "passive_range_paired_seed_gains.csv": 168,
+    "s5_window_tone_by_seed.csv.gz": 14040,
+    "passive_range_window_by_seed.csv.gz": 4650
+  }
+}
